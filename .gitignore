@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+.DS_Store
+
+# Internal hackathon planning/form-copy files (keep out of public repo)
+submission/ACTION_PLAN_DEC7_TO_DEC9.md
+submission/HACKEREARTH_EXACT_FORM.md
+submission/IDEATION_SUBMISSION.md
+submission/AUreka_Ideation_Proposal.docx
+submission/generate_docx.py
+submission/UC1_Problem_Statement.pdf

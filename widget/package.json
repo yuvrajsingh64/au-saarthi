@@ -1,0 +1,9 @@
+{
+  "name": "@aureka/au-search-widget",
+  "version": "1.0.0",
+  "description": "Lightweight Shadow-DOM conversational search widget for AU Small Finance Bank's website.",
+  "main": "au-search-widget.js",
+  "module": "index.mjs",
+  "keywords": ["au-bank", "conversational-search", "rag", "banking-ai", "widget"],
+  "license": "MIT"
+}

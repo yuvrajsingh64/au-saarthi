@@ -1,0 +1,340 @@
+{
+  "metadata": {
+    "institution": "AU Small Finance Bank Limited",
+    "source_domain": "https://www.au.bank.in",
+    "version": "2026.12.1",
+    "note": "Curated sample index of official AU Small Finance Bank product, rate, policy, and service pages for prototype demonstration."
+  },
+  "documents": [
+    {
+      "doc_id": "savings-interest-rates",
+      "title": "AU Bank Savings Account Interest Rates & Slabs",
+      "category": "Savings Accounts",
+      "url": "https://www.au.bank.in/interest-rates/savings-account-interest-rates",
+      "last_updated": "2026-12-01",
+      "keywords": ["savings", "interest rate", "slab", "monthly payout", "byaj", "bachat khata", "nro", "nre"],
+      "chunks": [
+        {
+          "chunk_id": "sav-rates-1",
+          "section": "Incremental Interest Rate Slabs (Domestic, NRE & NRO)",
+          "text": "AU Small Finance Bank offers tiered incremental interest rates on domestic, NRE, and NRO savings accounts with monthly interest crediting directly to the customer's account. Interest is calculated on daily end-of-day balances."
+        },
+        {
+          "chunk_id": "sav-rates-2",
+          "section": "Slab Breakdown",
+          "text": "Savings Account Interest Rate Slabs: Balance less than ₹1 Lakh earns 2.50% p.a.; ₹1 Lakh to less than ₹3 Lakhs earns 2.50% p.a.; ₹3 Lakhs to less than ₹5 Lakhs earns 2.75% p.a.; ₹5 Lakhs to less than ₹10 Lakhs earns 3.50% p.a.; ₹10 Lakhs to less than ₹25 Crores earns 6.50% p.a.; ₹25 Crores to less than ₹100 Crores earns 6.75% p.a.; ₹100 Crores to less than ₹750 Crores earns 7.00% p.a."
+        },
+        {
+          "chunk_id": "sav-rates-3",
+          "section": "Monthly Interest Credit",
+          "text": "Unlike traditional quarterly interest payouts, AU Bank credits savings account interest every month, allowing customers to earn compound returns faster on idle funds."
+        }
+      ]
+    },
+    {
+      "doc_id": "savings-account-variants",
+      "title": "AU Digital, Royale, Platinum & Value Savings Accounts",
+      "category": "Savings Accounts",
+      "url": "https://www.au.bank.in/personal-banking/accounts/savings-account",
+      "last_updated": "2026-12-01",
+      "keywords": ["au digital savings", "au royale", "platinum", "value", "zero balance", "minimum balance", "amb", "account opening"],
+      "chunks": [
+        {
+          "chunk_id": "sav-var-1",
+          "section": "AU Digital Savings Account",
+          "text": "AU Digital Savings Account enables 100% paperless online account opening via Video KYC in minutes. It includes free RuPay Platinum or Visa debit card options, zero-fee online NEFT/RTGS/IMPS/UPI transfers via AU 0101, and monthly interest payouts."
+        },
+        {
+          "chunk_id": "sav-var-2",
+          "section": "AU Royale & AU Platinum Savings Accounts",
+          "text": "AU Royale is a premium banking tier offering dedicated Relationship Manager support, preferential locker discounts, higher ATM/POS withdrawal limits, and lifestyle benefits. AU Platinum and AU Value cater to customers seeking balanced monthly average balance (AMB) requirements with full digital banking access."
+        },
+        {
+          "chunk_id": "sav-var-3",
+          "section": "Eligibility & Documents",
+          "text": "Resident Indian individuals aged 18 years or above can open an AU Savings Account using Aadhaar, PAN card, and an active mobile number linked to Aadhaar for Video KYC verification."
+        }
+      ]
+    },
+    {
+      "doc_id": "fixed-deposits",
+      "title": "AU Bank Fixed Deposits (FD) & Senior Citizen Rates",
+      "category": "Deposits",
+      "url": "https://www.au.bank.in/personal-banking/deposits/fixed-deposit",
+      "last_updated": "2026-12-01",
+      "keywords": ["fd", "fixed deposit", "senior citizen", "tenure", "tax saver", "premature withdrawal", "7.40", "7.90"],
+      "chunks": [
+        {
+          "chunk_id": "fd-1",
+          "section": "Retail & Senior Citizen FD Interest Rates",
+          "text": "AU Small Finance Bank Fixed Deposits start from ₹1,000 with flexible tenures ranging from 7 days to 10 years. General customers earn peak retail FD rates up to 7.40% p.a. on select medium-term tenures (such as 30 months 1 day to 36 months). Senior citizens receive an additional 0.50% p.a. interest benefit, reaching up to 7.90% p.a."
+        },
+        {
+          "chunk_id": "fd-2",
+          "section": "5-Year Tax Saver Fixed Deposit",
+          "text": "AU 5-Year Tax Saver Fixed Deposit offers tax deductions up to ₹1.5 Lakh per financial year under Section 80C of the Income Tax Act (old regime) with a mandatory 5-year lock-in period."
+        },
+        {
+          "chunk_id": "fd-3",
+          "section": "Instant Online Booking & Sweep-In",
+          "text": "Customers can book, renew, or prematurely liquidate FDs digitally anytime using the AU 0101 App, NetBanking, or Video Banking without visiting a branch. Partial withdrawal and Sweep-in/Sweep-out facilities are also supported on eligible accounts."
+        }
+      ]
+    },
+    {
+      "doc_id": "recurring-deposits",
+      "title": "AU Bank Recurring Deposits (RD)",
+      "category": "Deposits",
+      "url": "https://www.au.bank.in/personal-banking/deposits/recurring-deposit",
+      "last_updated": "2026-12-01",
+      "keywords": ["rd", "recurring deposit", "monthly saving", "installment", "sip"],
+      "chunks": [
+        {
+          "chunk_id": "rd-1",
+          "section": "Recurring Deposit Overview",
+          "text": "AU Bank Recurring Deposit (RD) lets customers save systematically every month starting from ₹100 per month across tenures from 3 months to 10 years, earning fixed deposit-grade interest rates with an extra 0.50% p.a. for senior citizens."
+        }
+      ]
+    },
+    {
+      "doc_id": "credit-card-lit",
+      "title": "AU LIT Credit Card (Live It Today)",
+      "category": "Credit Cards",
+      "url": "https://www.au.bank.in/personal-banking/credit-cards/lit-credit-card",
+      "last_updated": "2026-12-01",
+      "keywords": ["lit", "customizable", "lifetime free", "cashback", "lounge", "ott", "credit card"],
+      "chunks": [
+        {
+          "chunk_id": "lit-1",
+          "section": "India's First Customizable Credit Card",
+          "text": "AU LIT (Live It Today) is a lifetime-free (zero annual fee) customizable credit card. Cardholders can turn features on or off dynamically every 90 days inside the AU 0101 App—paying only for selected add-on packs."
+        },
+        {
+          "chunk_id": "lit-2",
+          "section": "Customizable Feature Packs",
+          "text": "LIT cardholders can select milestone cashback (5% or 2% on eligible spends), accelerated 10X/5X reward points on online or offline dining/travel/grocery categories, domestic airport lounge visits, fuel surcharge waiver, and complimentary OTT subscriptions like ZEE5 or Amazon Prime."
+        }
+      ]
+    },
+    {
+      "doc_id": "credit-card-zenith-plus",
+      "title": "AU Zenith+ Super-Premium Metal Credit Card",
+      "category": "Credit Cards",
+      "url": "https://www.au.bank.in/personal-banking/credit-cards/zenith-plus-credit-card",
+      "last_updated": "2026-12-01",
+      "keywords": ["zenith", "zenith+", "metal card", "forex markup", "lounge", "taj epicure", "golf", "priority pass"],
+      "chunks": [
+        {
+          "chunk_id": "zen-1",
+          "section": "Key Privileges & Fees",
+          "text": "AU Zenith+ is a super-premium metal credit card featuring an annual fee of ₹4,999 + GST (waived on spending ₹8 Lakhs in the preceding anniversary year) and a low revolving interest rate of 1.99% per month (23.88% p.a.)."
+        },
+        {
+          "chunk_id": "zen-2",
+          "section": "Travel, Forex & Lifestyle Benefits",
+          "text": "Zenith+ offers a low 0.99% international forex markup fee, 16 complimentary domestic and 16 international airport lounge visits via Priority Pass per year, complimentary Taj Epicure membership, 8 complimentary golf games/lessons per year, and up to 2X reward points on international, dining, and travel spends."
+        }
+      ]
+    },
+    {
+      "doc_id": "credit-card-vetta-altura",
+      "title": "AU Vetta, Altura & Altura Plus Credit Cards",
+      "category": "Credit Cards",
+      "url": "https://www.au.bank.in/personal-banking/credit-cards",
+      "last_updated": "2026-12-01",
+      "keywords": ["vetta", "altura", "altura plus", "credit card", "annual fee", "reward points", "railway lounge"],
+      "chunks": [
+        {
+          "chunk_id": "cc-other-1",
+          "section": "AU Altura & Altura Plus",
+          "text": "AU Altura (₹199 + GST annual fee, waived on eligible spend) offers 2% cashback on grocery, departmental stores, and utility bills plus complimentary railway lounge access. AU Altura Plus (₹499 + GST) adds 1.5% cashback on POS retail spends and milestone bonus reward points."
+        },
+        {
+          "chunk_id": "cc-other-2",
+          "section": "AU Vetta Credit Card",
+          "text": "AU Vetta (₹2,999 + GST annual fee) is designed for affluent travelers and shoppers, offering 4 reward points per ₹100 on grocery/departmental/utility bills, quarterly bonus rewards, complimentary domestic airport and railway lounge access, and 1% fuel surcharge waiver."
+        },
+        {
+          "chunk_id": "cc-other-3",
+          "section": "Credit Card Controls & EMI",
+          "text": "All AU Credit Cards support instant PIN generation, domestic/international transaction toggles, spend limits, reward redemption, and XpressEMI conversion directly via the AU 0101 App."
+        }
+      ]
+    },
+    {
+      "doc_id": "personal-loans",
+      "title": "AU Bank Instant Personal Loans",
+      "category": "Loans",
+      "url": "https://www.au.bank.in/personal-banking/loans/personal-loan",
+      "last_updated": "2026-12-01",
+      "keywords": ["personal loan", "loan", "emi", "eligibility", "15 lakh", "cibil", "credit score", "salary"],
+      "chunks": [
+        {
+          "chunk_id": "pl-1",
+          "section": "Loan Amount, Tenure & Digital Disbursal",
+          "text": "AU Small Finance Bank offers collateral-free Personal Loans up to ₹15 Lakhs with flexible repayment tenures from 12 to 60 months, minimal documentation, and rapid digital disbursal for pre-approved and salaried/self-employed applicants."
+        },
+        {
+          "chunk_id": "pl-2",
+          "section": "Eligibility & Credit Score",
+          "text": "Eligibility is determined by applicant age (23–60 years), stable monthly income, employment/business vintage, and credit bureau history (a credit score of 750+ is typically preferred for competitive interest rates)."
+        }
+      ]
+    },
+    {
+      "doc_id": "home-and-vehicle-loans",
+      "title": "AU Bank Home Loans, Car Loans & Loan Against Property",
+      "category": "Loans",
+      "url": "https://www.au.bank.in/personal-banking/loans/home-loan",
+      "last_updated": "2026-12-01",
+      "keywords": ["home loan", "housing loan", "car loan", "vehicle loan", "auto loan", "lap", "loan against property", "mortgage"],
+      "chunks": [
+        {
+          "chunk_id": "hl-1",
+          "section": "Home Loans & Loan Against Property",
+          "text": "AU Home Loans finance ready-to-move, under-construction, home extension, and plot-plus-construction properties with tenures up to 30 years and balance transfer options. Loan Against Property (LAP) unlocks funds against residential or commercial real estate."
+        },
+        {
+          "chunk_id": "hl-2",
+          "section": "Wheels / Car & Commercial Vehicle Loans",
+          "text": "AU Bank offers New Car Loans, Pre-Owned Car Loans, Two-Wheeler Loans, and Commercial Vehicle financing with up to 90–100% on-road funding for eligible profiles and doorstep documentation."
+        }
+      ]
+    },
+    {
+      "doc_id": "business-msme-banking",
+      "title": "Business Banking, Current Accounts & MSME Loans",
+      "category": "Business Banking",
+      "url": "https://www.au.bank.in/business-banking",
+      "last_updated": "2026-12-01",
+      "keywords": ["current account", "business loan", "msme", "merchant", "qr", "pos", "working capital", "overdraft"],
+      "chunks": [
+        {
+          "chunk_id": "biz-1",
+          "section": "Current Accounts & Merchant Solutions",
+          "text": "AU Business Banking offers tailored Current Accounts (such as AU Power, Royale Business, and Digi Current Accounts) with free cash deposit limits, AU QR soundboxes, POS terminals, and bulk NEFT/RTGS payouts via Corporate NetBanking."
+        },
+        {
+          "chunk_id": "biz-2",
+          "section": "MSME & Working Capital Finance",
+          "text": "MSMEs can access Secured Business Loans, Overdraft/Cash Credit limits, Gold Loans, and Agri-SME financing backed by transparent fees and fast turnaround."
+        }
+      ]
+    },
+    {
+      "doc_id": "au-0101-digital-banking",
+      "title": "AU 0101 Mobile App & NetBanking",
+      "category": "Digital Banking",
+      "url": "https://www.au.bank.in/personal-banking/digital-banking/au-0101-app",
+      "last_updated": "2026-12-01",
+      "keywords": ["au 0101", "mobile app", "netbanking", "upi", "bill pay", "login", "mpin", "forgot password"],
+      "chunks": [
+        {
+          "chunk_id": "app-1",
+          "section": "All-in-One Digital Banking Hub",
+          "text": "AU 0101 is AU Small Finance Bank's flagship mobile app (Android & iOS) and NetBanking platform supporting 180+ services: UPI payments, NEFT/RTGS/IMPS transfers, bill payments, instant FD/RD booking, credit card management, mutual funds, and insurance."
+        },
+        {
+          "chunk_id": "app-2",
+          "section": "Registration & Security",
+          "text": "Customers can register on AU 0101 using their Customer ID/Account Number and Debit Card or Aadhaar OTP, set a 4-digit mPIN/biometric login, and reset credentials securely anytime."
+        }
+      ]
+    },
+    {
+      "doc_id": "video-kyc-banking",
+      "title": "AU Video Banking & Video KYC (VKYC)",
+      "category": "Digital Banking",
+      "url": "https://www.au.bank.in/personal-banking/digital-banking/video-banking",
+      "last_updated": "2026-12-01",
+      "keywords": ["video kyc", "vkyc", "video banking", "re-kyc", "aadhaar", "pan", "branchless"],
+      "chunks": [
+        {
+          "chunk_id": "vkyc-1",
+          "section": "Paperless Video KYC & Live Video Banker",
+          "text": "AU Video Banking connects customers live over an encrypted video call with an AU Bank representative to complete full KYC for new accounts, Re-KYC updates, address changes, FD booking, and service requests without visiting a branch."
+        },
+        {
+          "chunk_id": "vkyc-2",
+          "section": "Pre-Call Checklist",
+          "text": "To complete Video KYC, keep your original physical PAN card ready, sit in a well-lit area with stable internet, ensure Aadhaar-linked mobile number access, and enable camera/microphone/location permissions."
+        }
+      ]
+    },
+    {
+      "doc_id": "nri-banking",
+      "title": "NRI Banking Services (NRE, NRO Accounts & Remittances)",
+      "category": "NRI Banking",
+      "url": "https://www.au.bank.in/nri-banking",
+      "last_updated": "2026-12-01",
+      "keywords": ["nri", "nre", "nro", "repatriation", "remittance", "fcnr", "overseas"],
+      "chunks": [
+        {
+          "chunk_id": "nri-1",
+          "section": "NRE & NRO Accounts",
+          "text": "AU NRI Banking offers NRE (freely repatriable, tax-free interest in India) and NRO (for India-sourced income) Savings Accounts and Fixed Deposits earning the same attractive tiered interest slabs up to 7.00% p.a. on savings and competitive FD yields."
+        }
+      ]
+    },
+    {
+      "doc_id": "fees-service-charges",
+      "title": "Schedule of Charges, AMB & Transaction Fees",
+      "category": "Fees & Policies",
+      "url": "https://www.au.bank.in/schedule-of-charges",
+      "last_updated": "2026-12-01",
+      "keywords": ["charges", "fees", "amb", "minimum balance", "neft", "rtgs", "imps", "atm", "sms", "cheque", "penalty"],
+      "chunks": [
+        {
+          "chunk_id": "fee-1",
+          "section": "Digital Transfer & ATM Charges",
+          "text": "Online NEFT, RTGS, IMPS, and UPI fund transfers initiated via AU 0101 App or NetBanking carry ₹0 transaction fees for retail savings customers. Free ATM transactions apply at AU Bank ATMs and up to standard RBI-mandated monthly limits at other bank ATMs."
+        },
+        {
+          "chunk_id": "fee-2",
+          "section": "Average Monthly Balance (AMB) & Non-Maintenance",
+          "text": "AMB requirements vary by savings variant (₹0 for AU Digital / BSBDA accounts; ₹2,000–₹5,000 for standard Value/Regular variants; higher thresholds or Total Relationship Value for Royale/Platinum). Non-maintenance charges are capped proportionally to the shortfall as per RBI guidelines."
+        }
+      ]
+    },
+    {
+      "doc_id": "grievance-redressal",
+      "title": "Customer Care, Complaint Status & Grievance Redressal Matrix",
+      "category": "Customer Support",
+      "url": "https://www.au.bank.in/support/grievance-redressal",
+      "last_updated": "2026-12-01",
+      "keywords": ["complaint", "grievance", "customer care", "helpline", "nodal officer", "ombudsman", "sr status", "email", "support"],
+      "chunks": [
+        {
+          "chunk_id": "grv-1",
+          "section": "Level 1: Customer Care & Service Request Tracking",
+          "text": "Customers can reach AU Bank 24x7 Customer Care at 1800 1200 1200 (toll-free), email customercare@aubank.in, or track Service Request (SR) statuses through the AU 0101 App and website support portal."
+        },
+        {
+          "chunk_id": "grv-2",
+          "section": "Level 2 & 3 Escalation (Nodal Officer & RBI Ombudsman)",
+          "text": "If an issue remains unresolved after 7 working days, customers can escalate to the Regional Nodal Officer, and subsequently to the Principal Nodal Officer (pno@aubank.in). Unresolved complaints beyond 30 days may be escalated to the RBI Integrated Ombudsman Scheme."
+        }
+      ]
+    },
+    {
+      "doc_id": "fraud-security-policies",
+      "title": "Card Block, Cyber Fraud Reporting & Safe Banking Guidelines",
+      "category": "Security & Compliance",
+      "url": "https://www.au.bank.in/support/safe-banking",
+      "last_updated": "2026-12-01",
+      "keywords": ["fraud", "scam", "lost card", "block card", "unauthorized transaction", "otp", "phishing", "1930"],
+      "chunks": [
+        {
+          "chunk_id": "sec-1",
+          "section": "Instant Card Blocking & Fraud Helpline",
+          "text": "To immediately block a lost/stolen debit or credit card or report an unauthorized transaction, use Card Controls in the AU 0101 App, call 1800 1200 1200 immediately, or report cyber fraud at 1930 / cybercrime.gov.in."
+        },
+        {
+          "chunk_id": "sec-2",
+          "section": "Zero-Liability & Credential Safety",
+          "text": "AU Bank never asks for OTP, PIN, CVV, Aadhaar, PAN, or NetBanking passwords via phone calls, SMS links, or chat assistants. Prompt reporting within 3 working days protects customers under RBI's limited/zero-liability framework."
+        }
+      ]
+    }
+  ]
+}

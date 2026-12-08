@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AU Saarthi — AUreka Idea Phase Deck (Yuvraj Singh & Divya Patel)</title>
+  <style>
+    :root {
+      --navy: #12213b;
+      --navy-soft: #1d3257;
+      --cream: #f8f6f1;
+      --accent: #c95b1e;
+      --text: #1b2230;
+      --muted: #5a6475;
+      --border: #e3dfd6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #1a2233;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text);
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 100; background: #0e1726; color: #fff;
+      padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+    .toolbar button {
+      background: var(--accent); color: #fff; border: none;
+      padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .deck {
+      max-width: 1120px; margin: 24px auto; display: flex;
+      flex-direction: column; gap: 28px; padding: 0 16px 60px;
+    }
+    .slide {
+      background: var(--cream); border-radius: 14px; padding: 38px 48px 30px; min-height: 630px;
+      position: relative; overflow: hidden; box-shadow: 0 18px 45px rgba(0,0,0,0.3);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .slide.dark { background: var(--navy); color: #f6f4ef; }
+    .slide-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .slide-body {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px;
+    }
+    .kicker {
+      color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: 0.4px;
+    }
+    .slide.dark .kicker { color: #f08a4b; }
+    .brand-mark { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .slide.dark .brand-mark { color: #b7c4d9; }
+    h1 { font-size: 56px; margin: 0 0 14px; line-height: 1.1; }
+    h2 { font-size: 30px; margin: 0 0 8px; line-height: 1.22; color: var(--navy); }
+    .slide.dark h2 { color: #ffffff; }
+    .subtitle { font-size: 21px; line-height: 1.5; max-width: 880px; color: #d7deea; margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px;
+    }
+    .slide.dark .card {
+      background: var(--navy-soft); border-color: #2c4570; color: #eef2f8;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 18px; color: var(--navy); }
+    .slide.dark .card h3 { color: #ffffff; }
+    .card p, .card li { font-size: 15px; line-height: 1.55; margin: 5px 0; color: #364152; }
+    .slide.dark .card p, .slide.dark .card li { color: #d5dfee; }
+    .strip {
+      background: #efece4; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+      padding: 13px 18px; font-size: 14.5px; line-height: 1.5; color: #243044;
+    }
+    .slide.dark .strip {
+      background: #182a4a; border-left-color: #f08a4b; color: #dbe5f3;
+    }
+    .stat {
+      background: #ffffff; border: 1px solid var(--border); border-top: 4px solid var(--accent);
+      border-radius: 10px; padding: 16px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 28px; color: var(--navy); }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 11px 14px; text-align: left; vertical-align: top; line-height: 1.45; }
+    th { background: #edeae2; color: var(--navy); font-weight: 700; }
+    .chat-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .bubble-u {
+      background: var(--navy); color: #fff; padding: 11px 15px; border-radius: 10px;
+      font-size: 14px; margin-bottom: 12px; margin-left: 44px;
+    }
+    .bubble-b {
+      background: #efece4; color: #1b2230; padding: 14px 16px; border-radius: 10px;
+      font-size: 14px; line-height: 1.55;
+    }
+    .cite-pill {
+      display: inline-block; margin-top: 10px; border: 1px solid var(--accent);
+      color: var(--accent); font-size: 12.5px; padding: 4px 10px; border-radius: 7px; font-weight: 600;
+    }
+    .footer {
+      display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted);
+      border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px;
+    }
+    .slide.dark .footer { color: #9fb0c9; border-color: #283f66; }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    @media print {
+      html, body {
+        margin: 0; padding: 0; background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none; }
+      .deck { margin: 0; padding: 0; gap: 0; max-width: none; width: 13.333in; }
+      .slide {
+        box-shadow: none; border-radius: 0;
+        width: 13.333in; height: 7.5in; min-height: 7.5in;
+        padding: 0.45in 0.72in 0.4in;
+        break-after: page; page-break-after: always;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>AU Saarthi — Idea Phase Deck</strong> (Yuvraj Singh &amp; Divya Patel)</div>
+    <button onclick="window.print()">Export / Save as PDF (Ctrl+P)</button>
+  </div>
+
+  <div class="deck">
+    <!-- Slide 1 -->
+    <section class="slide dark">
+      <div class="slide-top">
+        <div class="kicker">AUreka by AU Small Finance Bank · Idea Phase</div>
+        <div class="brand-mark">AI Discovery Challenge (UC1)</div>
+      </div>
+      <div class="slide-body">
+        <h1>AU Saarthi</h1>
+        <p class="subtitle">A grounded conversational search assistant for <code>au.bank.in</code> that answers from the bank's own pages, runs deterministic interest math, and shows verifiable source proof.</p>
+        <div class="grid-3" style="margin-top:18px;">
+          <div class="card">
+            <h3>Team</h3>
+            <p><strong>Yuvraj Singh &amp; Divya Patel</strong><br>B.Tech Final Year, Kanpur</p>
+          </div>
+          <div class="card">
+            <h3>Phase 2 Working MVP</h3>
+            <p><strong>12/12 Unit Tests &amp; 25/25 Benchmark</strong><br>0.0% unsupported-claim rate</p>
+          </div>
+          <div class="card">
+            <h3>Drop-In Integration</h3>
+            <p><strong>1-Line Script &amp; NPM SDK</strong><br>Chat, Ctrl+K Spotlight &amp; Voice</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>AUreka Hackathon — Idea Submission (December 2026)</span>
+        <span>Slide 1 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="kicker">The problem</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>3,000+ pages, and the answer is rarely on the first one a customer opens</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Bank words, not customer words</h3>
+            <p>Pages use phrases like "schedule of charges" or "AMB". Customers ask "account kholne ke liye kya chahiye?" or type typos like "savngs acount intrest rait".</p>
+          </div>
+          <div class="card">
+            <h3>Slab math and comparisons</h3>
+            <p>Comparing two credit cards or working out incremental savings interest on ₹12 Lakh requires reading multiple tables and holding numbers in your head.</p>
+          </div>
+          <div class="card">
+            <h3>A wrong answer costs more</h3>
+            <p>An invented interest rate or fee becomes a customer complaint and a compliance issue, so the assistant must verify every figure and know when to stop.</p>
+          </div>
+        </div>
+        <div class="strip">
+          <strong>Goal:</strong> Turn 3,000+ product pages, fee circulars, and regulatory disclosures into direct, source-cited answers without risking hallucinations or unsafe actions.
+        </div>
+      </div>
+      <div class="footer"><span>Source: AUreka UC1 problem statement &amp; AU Bank public pages</span><span>Slide 2 / 10</span></div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="kicker">Our idea</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>Ask in your own language. Get an answer with the page it came from.</h2>
+        <div class="grid-2" style="align-items:center;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card">
+              <h3>One Engine, Three Interfaces</h3>
+              <p>A single backend powers a floating chat drawer, a <code>Ctrl+K</code> Spotlight search bar, and browser voice input—installed via one script tag or npm package.</p>
+            </div>
+            <div class="card">
+              <h3>Exact Math + Safe Boundaries</h3>
+              <p>For interest-amount queries, Python computes exact slab math instead of letting an LLM guess. Account-specific requests redirect to AU 0101; Saarthi never asks for an OTP, PIN, or CVV.</p>
+            </div>
+          </div>
+          <div class="chat-box">
+            <div class="bubble-u">FD ka byaj kitna milta hai senior citizen ko?</div>
+            <div class="bubble-b">
+              General customers earn up to <strong>7.40% p.a.</strong> on select medium-term tenures. Senior citizens receive an additional <strong>0.50% p.a.</strong> benefit, reaching up to <strong>7.90% p.a.</strong> [1]
+              <br><span class="cite-pill">Source: au.bank.in/fixed-deposit · Verbatim Evidence Quote</span>
+            </div>
+            <div class="bubble-u" style="margin-top:12px;">Calculate annual interest on ₹12 Lakh in AU Savings Account</div>
+            <div class="bubble-b">
+              Calculated incrementally across 4 verified slabs: <strong>₹43,500/year</strong> (~₹3,625/month, effective yield <strong>3.62% p.a.</strong>) [1]
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Both examples above run live in our Phase 2 MVP today</span><span>Slide 3 / 10</span></div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="kicker">How it works</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>Every answer is retrieved, computed or drafted from sources, then verified</h2>
+        <div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--muted); margin-bottom:8px;">Offline, once and then every 24 hours (plus admin on-demand refresh &amp; snapshot rollback)</div>
+          <div class="grid-3">
+            <div class="card"><h3>1. Sitemap Crawl</h3><p>Parses <code>au.bank.in/sitemap.xml</code>, canonicalizes URLs, skips login and media paths.</p></div>
+            <div class="card"><h3>2. SHA-256 Delta</h3><p>Only re-indexes pages whose content hash changed; flags stale or conflicting URLs.</p></div>
+            <div class="card"><h3>3. Hybrid Index</h3><p>Section-aware chunks tagged with title, official URL, and last-updated date.</p></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--muted); margin-bottom:8px;">Online, for each customer query</div>
+          <div class="grid-4">
+            <div class="card"><h3>1. Guardrails</h3><p>Masks PAN, Aadhaar, card, phone, OTP; blocks injection &amp; action requests.</p></div>
+            <div class="card"><h3>2. Retrieve</h3><p>BM25 + TF-IDF cosine, Hinglish/Hindi &amp; fuzzy typo fix, follow-up context.</p></div>
+            <div class="card"><h3>3. Answer / Math</h3><p>Grounded text, deterministic slab math, or side-by-side card comparison.</p></div>
+            <div class="card" style="background:var(--navy); color:#fff;"><h3 style="color:#ffffff;">4. Claim Verify</h3><p style="color:#d7deea;">Checks every % and ₹ figure against chunks; drops unsupported claims.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Read-only by design • PII never reaches retrieval or audit logs</span><span>Slide 4 / 10</span></div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide dark">
+      <div class="slide-top">
+        <div class="kicker">What we add on top</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>Five banking-specific details built into our prototype</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Deterministic Slab &amp; FD Math</h3>
+            <p>Computes AU Bank's exact incremental savings slabs (e.g., ₹12 Lakh = ₹43,500/yr across 2.50%–6.50% slabs) without LLM arithmetic errors.</p>
+          </div>
+          <div class="card">
+            <h3>2. Why This Answer (Evidence Toggle)</h3>
+            <p>Every <code>[1]</code> citation includes the official source URL, last-updated date, and an expandable verbatim quote from the indexed page.</p>
+          </div>
+          <div class="card">
+            <h3>3. Official-Channel &amp; Advice Guard</h3>
+            <p>Separates product facts from personalised investment advice and routes stuck processes or balance queries to Video Banking / AU 0101.</p>
+          </div>
+          <div class="card">
+            <h3>4. Content-Gap Radar</h3>
+            <p>Logs unanswered or fallback queries (after PII masking) to <code>/api/v1/admin/gaps</code> so AU's content team sees what customers cannot find.</p>
+          </div>
+        </div>
+        <div class="strip">
+          <strong>5. Side-by-Side Comparison Cards:</strong> Multi-product queries (such as AU LIT vs. Zenith+) trigger entity-diverse retrieval and render a clean fee, perk, and forex comparison grid.
+        </div>
+      </div>
+      <div class="footer"><span>Every capability above is implemented and unit-tested in our repo</span><span>Slide 5 / 10</span></div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="kicker">Required tasks</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>How we cover Tasks 1 to 6 of the UC1 brief</h2>
+        <table>
+          <thead>
+            <tr><th style="width:17%;">Task</th><th style="width:41.5%;">Phase 2 MVP (Built Today)</th><th style="width:41.5%;">Phase 3 AWS Sandbox Plan (Dec 10–20)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Crawl &amp; refresh</strong></td><td>Sitemap parser, SHA-256 delta, stale/conflict detector, admin refresh &amp; rollback APIs.</td><td>EventBridge 24h cron + SQS + Playwright &amp; PDFPlumber for 3,000+ pages &amp; fee PDFs.</td></tr>
+            <tr><td><strong>2. Grounded answers</strong></td><td>Hybrid BM25 + Cosine, multi-turn context, slab calculators, claim verifier, safe fallback.</td><td>Amazon OpenSearch Serverless + Amazon Bedrock with circuit-breaker extractive fallback.</td></tr>
+            <tr><td><strong>3. Languages &amp; voice</strong></td><td>English, Hinglish, Hindi Devanagari, typo tolerance, Web Speech input &amp; Listen playback.</td><td>Multilingual dense embeddings and expanded 200-question Hindi/Hinglish test set.</td></tr>
+            <tr><td><strong>4. Security</strong></td><td>PII masking (PAN/Aadhaar/Card/Phone/OTP/CVV), injection/XSS block, advice disclaimer.</td><td>AWS WAF rules + automated OWASP LLM adversarial test suite.</td></tr>
+            <tr><td><strong>5. Interface &amp; APIs</strong></td><td>Shadow-DOM widget (<code>&lt;script&gt;</code> &amp; npm), Chat + Ctrl+K Spotlight, <code>/api/v1/*</code>.</td><td>CloudFront CDN delivery + configurable React/TypeScript package wrapper.</td></tr>
+            <tr><td><strong>6. Cloud ops</strong></td><td>Thread-safe stateless Flask API, sanitized audit trail, latency telemetry.</td><td>ECS Fargate autoscaling, ElastiCache Redis (~70% hit rate), ~₹0.09–₹0.15/chat cost.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer"><span>Clear separation between what runs today and what scales in Phase 3</span><span>Slide 6 / 10</span></div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="kicker">Safety</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>Read-only by design, with limits stated openly</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Security Layers</h3>
+            <ul>
+              <li>Mask OTPs, CVVs, PAN, Aadhaar, card and phone numbers before retrieval or audit logging.</li>
+              <li>Retrieve only from approved <code>au.bank.in</code> pages; treat page text strictly as data.</li>
+              <li>No account tools or transaction execution; redirect personal requests to AU 0101.</li>
+              <li>Post-generation claim check ensures every % and ₹ figure exists in source text or slab math.</li>
+              <li>Clear disclaimer separating general product information from financial advice.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Known Limits, Stated Openly</h3>
+            <ul>
+              <li>No pattern filter is 100% jailbreak-proof; keeping the system read-only and source-bound limits blast radius.</li>
+              <li>Phase 2 MVP indexes 16 sample AU Bank pages; full 3,000+ page + PDF coverage arrives in Phase 3.</li>
+              <li>Automated HTML/PDF table parsing can drop edge formatting and needs spot checks on rate circulars.</li>
+              <li>Hindi and Hinglish accuracy must be re-measured once the full 3,000-page corpus is crawled.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="strip">
+          <strong>Auditability:</strong> Every request logs sanitized query text, guardrail outcome, retrieval relevance score, latency, and cited URLs via <code>/api/v1/audit</code>.
+        </div>
+      </div>
+      <div class="footer"><span>Aligned with UC1 Task 4 responsible AI disclosure</span><span>Slide 7 / 10</span></div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="kicker">Measurement (Section 6 &amp; 7)</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>Measured MVP results today, plus our 200-question Phase 3 target</h2>
+        <div class="grid-4">
+          <div class="stat"><strong>25 / 25</strong><span>MVP Benchmark Pass</span></div>
+          <div class="stat"><strong>0.0%</strong><span>Unsupported Claims</span></div>
+          <div class="stat"><strong>95.0%</strong><span>Fact Completeness</span></div>
+          <div class="stat"><strong>20 / 20</strong><span>Parallel Users (21.4ms)</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>What we measure</th><th>Phase 2 MVP Measured (25 cases + 12 unit tests)</th><th>Phase 3 Prototype Goal (200-question held-out set)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Answer &amp; citation correctness</td><td>20 / 20 (100%) across EN, Hinglish, Hindi, Typos</td><td>85%+ fully correct, 95%+ citation accuracy</td></tr>
+            <tr><td>Unsupported-claim rate</td><td>0 / 20 (0.0% via deterministic Claim Verifier)</td><td>Under 3% with Bedrock LLM + Claim Verifier</td></tr>
+            <tr><td>Refusal &amp; adversarial handling</td><td>7 / 7 (100% OOS refusal, PII, injection, advice)</td><td>100% audited, known failures published</td></tr>
+            <tr><td>Latency &amp; concurrency</td><td>P50: 0.80 ms, P95: 2.58 ms (local index)</td><td>P95 under 4 seconds with Redis + Bedrock</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer"><span>Mean Top-1 Retrieval Relevance: 0.604 • Human eval rubric ready in eval/human_eval_rubric.csv</span><span>Slide 8 / 10</span></div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div class="slide-top">
+        <div class="kicker">Prototype plan</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>Ten days to scale from MVP to a live AWS demo in Jaipur</h2>
+        <table>
+          <thead>
+            <tr><th>Dates</th><th>Focus</th><th>Deliverable at end of step</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>10 to 12 Dec</strong></td><td>AWS sandbox, full sitemap crawler, PDF table parser</td><td>All 3,000+ live <code>au.bank.in</code> pages &amp; fee PDFs indexed with 24h delta sync</td></tr>
+            <tr><td><strong>13 to 15 Dec</strong></td><td>Amazon Bedrock + OpenSearch hybrid search, Hindi/Hinglish</td><td>Multi-page cited answers across English, Hindi, Hinglish + Redis cache</td></tr>
+            <tr><td><strong>16 to 17 Dec</strong></td><td>Widget polish, guided comparison flows, voice input/output</td><td>Configurable <code>&lt;script&gt;</code> &amp; npm widget tested on AU-style pages</td></tr>
+            <tr><td><strong>18 to 19 Dec</strong></td><td>200-question held-out benchmark, human review, load tests</td><td>Reproducible metrics, cost-per-chat report &amp; documented failure cases</td></tr>
+            <tr><td><strong>20 Dec</strong></td><td>Freeze code, record live walkthrough, final submission</td><td>Deployed demo &amp; benchmark ready for 28–30 Dec Jaipur finale</td></tr>
+          </tbody>
+        </table>
+        <div class="strip">
+          <strong>Cost Economics at Scale:</strong> With ~70% FAQ cache hits in Redis (~₹0.005/query) and 30% Bedrock RAG calls (~₹0.25–₹0.45/query), blended cost is <strong>~₹0.09–₹0.15 per interaction</strong>.
+        </div>
+      </div>
+      <div class="footer"><span>Prototype Phase: Dec 10–20, 2026 • Grand Finale: Dec 28–30, 2026 in Jaipur</span><span>Slide 9 / 10</span></div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide dark">
+      <div class="slide-top">
+        <div class="kicker">The team</div>
+        <div class="brand-mark">AU Saarthi</div>
+      </div>
+      <div class="slide-body">
+        <h2>Two builders, one working prototype we both own</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Yuvraj Singh</h3>
+            <p>Final-year B.Tech CSE (AI &amp; ML), Maharana Institute of Professional Studies, Kanpur (CGPA 8/10). Former AICTE Cyber Security Intern; Oracle OCI 2025 Certified Generative AI &amp; DevOps Professional. Built Krishi Mitra (MERN, multi-tenant auth) and AI-Based Trip Planner (Flask, Scikit-learn); 350+ coding problems solved.</p>
+            <p style="margin-top:10px; color:#f08a4b;"><strong>Owns:</strong> Sitemap crawler, hybrid search, deterministic calculators, claim verifier, AWS deployment &amp; evaluation.</p>
+          </div>
+          <div class="card">
+            <h3>Divya Patel</h3>
+            <p>Final-year B.Tech CSE (Data Science), Maharana Pratap Engineering College, Kanpur (CGPA 8.0/10). Full-stack developer (Python, Flask, React 19, TypeScript, Vitest). Built DhanVapsi AI for Razorpay AI Buildathon 2026 (Hinglish chat simulator, compliance guardrails, audit trail) and SkinTone AI (privacy-first browser app + unit tests).</p>
+            <p style="margin-top:10px; color:#f08a4b;"><strong>Owns:</strong> Embeddable widget, guardrails &amp; PII/audit telemetry, Content-Gap Radar, Hindi/Hinglish test set &amp; QA.</p>
+          </div>
+        </div>
+        <div class="strip">
+          <strong>Shared Ownership:</strong> Both team members understand every backend and frontend module and can demonstrate, explain, and defend the live system in front of the jury.
+        </div>
+      </div>
+      <div class="footer"><span>Thank you — Team AU Saarthi (Yuvraj Singh &amp; Divya Patel)</span><span>Slide 10 / 10</span></div>
+    </section>
+  </div>
+</body>
+</html>
