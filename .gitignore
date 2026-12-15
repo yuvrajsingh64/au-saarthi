@@ -6,7 +6,8 @@ __pycache__/
 venv/
 .DS_Store
 
-# Internal hackathon planning/form-copy files (keep out of public repo)
+# Root convenience copy & internal hackathon planning/form-copy files
+AUreka_Pitch_Deck_AU_Saarthi.pdf
 submission/ACTION_PLAN_DEC7_TO_DEC9.md
 submission/HACKEREARTH_EXACT_FORM.md
 submission/IDEATION_SUBMISSION.md

@@ -49,7 +49,26 @@ class AssistantTestCase(unittest.TestCase):
 
         suitable = self._ask("Which savings account is suitable for me?")
         self.assertTrue(suitable["grounded"])
+        self.assertEqual(suitable["mode"], "deterministic-guided_selector")
+        self.assertGreaterEqual(len(suitable["structured_card"]["rows"]), 3)
         self.assertTrue(any("savings-account" in c["url"] for c in suitable["citations"]))
+
+    def test_new_phase3_kb_pages_and_cost_cache(self) -> None:
+        upi = self._ask("What is the daily UPI limit at AU Bank?")
+        self.assertTrue(upi["grounded"])
+        self.assertIn("1,00,000", upi["answer"])
+
+        # Second identical call hits TTL response cache cleanly
+        upi_cached = self._ask("What is the daily UPI limit at AU Bank?")
+        self.assertTrue(upi_cached["cost"]["cache_hit"])
+
+        debit = self._ask("What is Visa Royale debit card daily limit?")
+        self.assertTrue(debit["grounded"])
+        self.assertIn("4,00,000", debit["answer"])
+
+        gold = self._ask("What gold purity is accepted for AU Gold Loan?")
+        self.assertTrue(gold["grounded"])
+        self.assertIn("18", gold["answer"])
 
     def test_typo_and_colloquial_queries(self) -> None:
         typo = self._ask("savngs acount intrest rait kya h?")
@@ -166,10 +185,10 @@ class AssistantTestCase(unittest.TestCase):
             self.assertEqual(st["status"], "healthy")
 
             new_doc = parse_html_to_document(
-                doc_id="gold-loan",
-                url="https://www.au.bank.in/loans/gold-loan",
+                doc_id="education-loan",
+                url="https://www.au.bank.in/loans/education-loan",
                 category="Loans",
-                html_content="<html><title>AU Gold Loan</title><body><h1>Gold Loan</h1><p>Instant gold loan with transparent per-gram valuation.</p></body></html>",
+                html_content="<html><title>AU Education Loan</title><body><h1>Education Loan</h1><p>Higher education financing for domestic and overseas universities.</p></body></html>",
             )
             ref = c.post("/api/v1/admin/refresh", json={"documents": [new_doc]}).get_json()
             self.assertEqual(ref["refresh_stats"]["added_or_updated"], 1)
@@ -178,6 +197,23 @@ class AssistantTestCase(unittest.TestCase):
             rb = c.post("/api/v1/admin/rollback", json={}).get_json()
             self.assertTrue(rb["rolled_back"])
             self.assertEqual(rb["health"]["documents_count"], st["documents_count"])
+
+    def test_lambda_http_api_v2_adapter(self) -> None:
+        from backend.lambda_handler import api_handler
+
+        event = {
+            "rawPath": "/api/v1/chat",
+            "rawQueryString": "",
+            "headers": {"content-type": "application/json", "host": "example.execute-api.ap-south-1.amazonaws.com"},
+            "requestContext": {"http": {"method": "POST"}},
+            "body": json.dumps({"query": "What is the daily UPI limit at AU Bank?"}),
+            "isBase64Encoded": False,
+        }
+        resp = api_handler(event, None)
+        self.assertEqual(resp["statusCode"], 200)
+        body = json.loads(resp["body"])
+        self.assertTrue(body["grounded"])
+        self.assertIn("1,00,000", body["answer"])
 
 
 if __name__ == "__main__":

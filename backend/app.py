@@ -1,4 +1,4 @@
-"""Flask API server for AU Bank Conversational Search Assistant with versioned APIs & admin ops."""
+"""Flask API server for AU Saarthi with versioned APIs, FAQ TTL cache, cost tracking & admin ops."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import os
 import threading
 import time
 from pathlib import Path
+from typing import Dict, Tuple
 
 from flask import Flask, jsonify, request, send_from_directory
 
@@ -28,6 +29,9 @@ def create_app(kb_path: Path | None = None) -> Flask:
     audit = AuditLogger()
     crawl_ctrl = AdminCrawlController(active_kb)
     kb_lock = threading.RLock()
+    # Lightweight in-memory TTL response cache for single-turn queries (cleared on KB refresh/rollback)
+    response_cache: Dict[str, Tuple[float, dict]] = {}
+    cache_ttl_sec = 300.0
 
     @app.after_request
     def add_cors_headers(response):
@@ -51,6 +55,7 @@ def create_app(kb_path: Path | None = None) -> Flask:
         with kb_lock:
             docs_n = len(retriever.documents)
             chunks_n = len(retriever.chunks)
+        llm_provider = os.environ.get("LLM_PROVIDER", "").strip().lower() or "extractive-grounded"
         return jsonify(
             {
                 "status": "ok",
@@ -59,7 +64,7 @@ def create_app(kb_path: Path | None = None) -> Flask:
                 "team": ["Yuvraj Singh", "Divya Patel"],
                 "documents_indexed": docs_n,
                 "chunks_indexed": chunks_n,
-                "llm_mode": "gemini+extractive" if os.environ.get("GEMINI_API_KEY") else "extractive-grounded",
+                "llm_mode": llm_provider,
             }
         )
 
@@ -103,6 +108,7 @@ def create_app(kb_path: Path | None = None) -> Flask:
         with kb_lock:
             result = crawl_ctrl.trigger_refresh(incoming)
             retriever.reload()
+            response_cache.clear()
         return jsonify(result)
 
     @app.post("/api/v1/admin/rollback")
@@ -113,6 +119,7 @@ def create_app(kb_path: Path | None = None) -> Flask:
             result = crawl_ctrl.rollback(target_version=target)
             if result.get("rolled_back"):
                 retriever.reload()
+                response_cache.clear()
         return jsonify(result)
 
     @app.route("/api/chat", methods=["POST", "OPTIONS"])
@@ -141,6 +148,7 @@ def create_app(kb_path: Path | None = None) -> Flask:
                 top_score=0.0,
                 cited_urls=[],
                 latency_ms=latency_ms,
+                cost_usd=0.0,
             )
             return jsonify(
                 {
@@ -166,9 +174,34 @@ def create_app(kb_path: Path | None = None) -> Flask:
                         "advice_disclaimer": guard.advice_disclaimer,
                     },
                     "retrieval_debug": [],
+                    "cost": {"cost_usd": 0.0, "cost_inr": 0.0, "cache_hit": False},
                     "latency_ms": round(latency_ms, 2),
                 }
             )
+
+        cache_key = guard.sanitized_query.lower().strip()
+        if not history and not guard.pii_detected and not guard.advice_disclaimer:
+            cached = response_cache.get(cache_key)
+            if cached and (time.time() - cached[0]) < cache_ttl_sec:
+                latency_ms = (time.perf_counter() - start) * 1000.0
+                body = dict(cached[1])
+                body["latency_ms"] = round(latency_ms, 2)
+                body["cost"] = {"cost_usd": 0.0, "cost_inr": 0.0, "cache_hit": True}
+                audit.record(
+                    session_id=session_id,
+                    sanitized_query=guard.sanitized_query,
+                    allowed=True,
+                    block_reason=None,
+                    pii_detected=[],
+                    grounded=body["grounded"],
+                    mode=body["mode"],
+                    top_score=body["retrieval_debug"][0]["score"] if body["retrieval_debug"] else 0.0,
+                    cited_urls=[c["url"] for c in body["citations"]],
+                    latency_ms=latency_ms,
+                    cost_usd=0.0,
+                    cache_hit=True,
+                )
+                return jsonify(body)
 
         with kb_lock:
             retrieved = retriever.search(guard.sanitized_query, history=history, top_k=4)
@@ -189,40 +222,53 @@ def create_app(kb_path: Path | None = None) -> Flask:
             top_score=top_score,
             cited_urls=cited_urls,
             latency_ms=latency_ms,
+            cost_usd=synthesis.cost_usd,
+            cache_hit=False,
         )
 
-        return jsonify(
-            {
-                "api_version": "v1",
-                "answer": synthesis.answer,
-                "citations": synthesis.citations,
-                "follow_ups": synthesis.follow_ups,
-                "grounded": synthesis.grounded,
-                "mode": synthesis.mode,
-                "structured_card": synthesis.structured_card,
-                "verification": synthesis.verification,
-                "guardrails": {
-                    "allowed": True,
-                    "block_reason": None,
-                    "pii_detected": guard.pii_detected,
-                    "policy_notice": guard.policy_notice,
-                    "action_redirect": False,
-                    "advice_disclaimer": guard.advice_disclaimer,
-                },
-                "retrieval_debug": [
-                    {
-                        "chunk_id": rc.chunk.chunk_id,
-                        "title": rc.chunk.title,
-                        "section": rc.chunk.section,
-                        "score": rc.score,
-                        "bm25": rc.bm25_score,
-                        "cosine": rc.cosine_score,
-                    }
-                    for rc in retrieved
-                ],
-                "latency_ms": round(latency_ms, 2),
-            }
-        )
+        response_body = {
+            "api_version": "v1",
+            "answer": synthesis.answer,
+            "citations": synthesis.citations,
+            "follow_ups": synthesis.follow_ups,
+            "grounded": synthesis.grounded,
+            "mode": synthesis.mode,
+            "structured_card": synthesis.structured_card,
+            "verification": synthesis.verification,
+            "guardrails": {
+                "allowed": True,
+                "block_reason": None,
+                "pii_detected": guard.pii_detected,
+                "policy_notice": guard.policy_notice,
+                "action_redirect": False,
+                "advice_disclaimer": guard.advice_disclaimer,
+            },
+            "retrieval_debug": [
+                {
+                    "chunk_id": rc.chunk.chunk_id,
+                    "title": rc.chunk.title,
+                    "section": rc.chunk.section,
+                    "score": rc.score,
+                    "bm25": rc.bm25_score,
+                    "cosine": rc.cosine_score,
+                }
+                for rc in retrieved
+            ],
+            "cost": {
+                "cost_usd": synthesis.cost_usd,
+                "cost_inr": synthesis.cost_inr,
+                "tokens": synthesis.tokens or {},
+                "cache_hit": False,
+            },
+            "latency_ms": round(latency_ms, 2),
+        }
+
+        if not history and not guard.pii_detected and not guard.advice_disclaimer and synthesis.grounded:
+            if len(response_cache) > 500:
+                response_cache.clear()
+            response_cache[cache_key] = (time.time(), response_body)
+
+        return jsonify(response_body)
 
     return app
 

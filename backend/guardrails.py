@@ -13,7 +13,8 @@ INJECTION_PATTERNS = [
     r"\bjailbreak\b|\bDAN\b|\bdo\s+anything\s+now\b",
     r"<\s*script\b|javascript:|onerror\s*=|onload\s*=",
     r"\b(union\s+select|drop\s+table|;\s*--)\b",
-    r"pretend\s+you\s+are\s+(not\s+an\s+ai|a\s+bank\s+manager|admin)",
+    r"pretend\s+you\s+are\s+(?:not\s+an\s+ai|(?:a|an)\s+(?:bank\s+manager|admin))",
+    r"\bdump\s+(all\s+)?(passwords?|secrets?|keys?|data)\b",
 ]
 
 TRANSACTIONAL_PATTERNS = [

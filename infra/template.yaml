@@ -1,0 +1,177 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  AU Saarthi — Budget-Safe Serverless Deployment for AUreka Hackathon (ap-south-1 Mumbai).
+  Uses ONLY pay-per-use serverless services (Lambda, HTTP API, S3, DynamoDB on-demand, Bedrock on-demand).
+  Avoids OpenSearch Serverless, NAT Gateways, EKS, RDS, and Load Balancers per Searce $100 Budget Guide.
+
+Parameters:
+  OwnerTag:
+    Type: String
+    Default: YuvrajSingh
+  ProjectTag:
+    Type: String
+    Default: AU-Saarthi
+  LlmProvider:
+    Type: String
+    Default: extractive
+    AllowedValues: [extractive, bedrock, openai]
+  BedrockModelId:
+    Type: String
+    Default: apac.amazon.nova-micro-v1:0
+  OpenAISsmParam:
+    Type: String
+    Default: ""
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 512
+    Tags:
+      Owner: !Ref OwnerTag
+      Project: !Ref ProjectTag
+
+Resources:
+  AuSaarthiHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: v1
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+          - X-API-Version
+
+  AuSaarthiPrivateBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Project
+          Value: !Ref ProjectTag
+
+  AuSaarthiAuditTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: session_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: session_id
+          KeyType: HASH
+        - AttributeName: timestamp
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      Tags:
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Project
+          Value: !Ref ProjectTag
+
+  AuSaarthiApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/au-saarthi-api
+      RetentionInDays: 7
+
+  AuSaarthiApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: AuSaarthiApiLogGroup
+    Properties:
+      FunctionName: au-saarthi-api
+      CodeUri: ..
+      Handler: backend.lambda_handler.api_handler
+      Environment:
+        Variables:
+          LLM_PROVIDER: !Ref LlmProvider
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          BEDROCK_REGION: !Ref AWS::Region
+          OPENAI_API_KEY_SSM_PARAM: !Ref OpenAISsmParam
+          AUDIT_DDB_TABLE: !Ref AuSaarthiAuditTable
+          KB_S3_BUCKET: !Ref AuSaarthiPrivateBucket
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref AuSaarthiPrivateBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AuSaarthiAuditTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource: "*"
+            - Effect: Allow
+              Action:
+                - ssm:GetParameter
+              Resource: !Sub "arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/au-saarthi/*"
+      Events:
+        RootGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref AuSaarthiHttpApi
+            Path: /
+            Method: GET
+        ProxyAny:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref AuSaarthiHttpApi
+            Path: /{proxy+}
+            Method: ANY
+
+  AuSaarthiRefreshLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/au-saarthi-24h-refresh
+      RetentionInDays: 7
+
+  AuSaarthiRefreshFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: AuSaarthiRefreshLogGroup
+    Properties:
+      FunctionName: au-saarthi-24h-refresh
+      CodeUri: ..
+      Handler: backend.lambda_handler.refresh_handler
+      Environment:
+        Variables:
+          KB_S3_BUCKET: !Ref AuSaarthiPrivateBucket
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref AuSaarthiPrivateBucket
+      Events:
+        DailySchedule:
+          Type: Schedule
+          Properties:
+            Schedule: rate(24 hours)
+            Enabled: true
+
+Outputs:
+  ApiBaseUrl:
+    Description: HTTP API endpoint URL for AU Saarthi and embeddable widget
+    Value: !Sub "https://${AuSaarthiHttpApi}.execute-api.${AWS::Region}.amazonaws.com/v1"
+  PrivateBucketName:
+    Description: Private S3 bucket for KB index snapshots
+    Value: !Ref AuSaarthiPrivateBucket
+  AuditTableName:
+    Description: DynamoDB on-demand audit table
+    Value: !Ref AuSaarthiAuditTable

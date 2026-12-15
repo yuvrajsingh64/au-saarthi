@@ -1,5 +1,5 @@
 Case,Category,Query,SystemMode,AutoCompleteness,Clarity_1to5,CitationHelpfulness_1to5
-Suitable Savings,English,Which savings account is suitable for me?,extractive-grounded-rag,100%,PENDING_HUMAN_REVIEW,PENDING_HUMAN_REVIEW
+Suitable Savings,English,Which savings account is suitable for me?,deterministic-guided_selector,100%,PENDING_HUMAN_REVIEW,PENDING_HUMAN_REVIEW
 Account Docs,English,What documents are required to open an account?,extractive-grounded-rag,100%,PENDING_HUMAN_REVIEW,PENDING_HUMAN_REVIEW
 Savings Slabs,English,What are AU Bank savings account interest rate slabs?,extractive-grounded-rag,100%,PENDING_HUMAN_REVIEW,PENDING_HUMAN_REVIEW
 Senior FD Rate,English,What is the senior citizen fixed deposit interest rate?,extractive-grounded-rag,100%,PENDING_HUMAN_REVIEW,PENDING_HUMAN_REVIEW

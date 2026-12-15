@@ -335,6 +335,86 @@
           "text": "AU Bank never asks for OTP, PIN, CVV, Aadhaar, PAN, or NetBanking passwords via phone calls, SMS links, or chat assistants. Prompt reporting within 3 working days protects customers under RBI's limited/zero-liability framework."
         }
       ]
+    },
+    {
+      "doc_id": "upi-payment-limits",
+      "title": "UPI Transaction & Daily Transfer Limits",
+      "category": "Digital Banking",
+      "url": "https://www.au.bank.in/personal-banking/digital-banking/upi",
+      "last_updated": "2026-12-01",
+      "keywords": ["upi", "limit", "daily limit", "ipo", "android", "ios", "transfer limit", "bhim"],
+      "chunks": [
+        {
+          "chunk_id": "upi-1",
+          "section": "Standard & Cooling-Off UPI Limits",
+          "text": "AU Bank's standard daily and per-transaction UPI limit is ₹1,00,000. Newly registered UPI users have initial cooling-off limits of ₹5,000 for the first 24 hours on Android and ₹15,000 for the first 72 hours on iOS."
+        },
+        {
+          "chunk_id": "upi-2",
+          "section": "Special Category UPI Limits",
+          "text": "Higher UPI limits apply to verified categories: up to ₹2,00,000 for capital markets, insurance, collections, and foreign inward remittances, and up to ₹5,00,000 for IPO ASBA applications."
+        }
+      ]
+    },
+    {
+      "doc_id": "debit-card-limits",
+      "title": "AU Bank Debit Cards & Daily Transaction Limits",
+      "category": "Cards",
+      "url": "https://www.au.bank.in/personal-banking/cards/debit-cards",
+      "last_updated": "2026-12-01",
+      "keywords": ["debit card", "atm limit", "withdrawal limit", "pos limit", "visa royale", "platinum", "rupay"],
+      "chunks": [
+        {
+          "chunk_id": "dc-1",
+          "section": "Daily Debit Card Spend & ATM Limits by Variant",
+          "text": "Daily transaction limits depend on the debit card variant: Visa Royale Debit Card up to ₹4,00,000; Visa Platinum / RuPay Platinum (NRO) and Visa Business Platinum up to ₹2,00,000; Visa Business Gold up to ₹1,00,000; Visa Gold up to ₹75,000; and RuPay Classic / Student Platinum up to ₹20,000."
+        }
+      ]
+    },
+    {
+      "doc_id": "salary-accounts",
+      "title": "AU Bank Corporate Salary Accounts (Royale, Platinum & Value)",
+      "category": "Savings Accounts",
+      "url": "https://www.au.bank.in/personal-banking/accounts/salary-account",
+      "last_updated": "2026-12-01",
+      "keywords": ["salary account", "zero balance", "corporate salary", "employee", "locker discount"],
+      "chunks": [
+        {
+          "chunk_id": "sal-1",
+          "section": "Zero-Balance Salary Variants & Privileges",
+          "text": "AU Bank offers zero-balance Corporate Salary Accounts across Royale, Platinum, and Value variants for employees of partner organizations, featuring monthly interest payouts, complimentary debit cards, free ATM usage on eligible tiers, and preferential locker and loan discounts."
+        }
+      ]
+    },
+    {
+      "doc_id": "gold-loan",
+      "title": "AU Bank Gold Loan Eligibility, Purity & Repayment",
+      "category": "Loans",
+      "url": "https://www.au.bank.in/personal-banking/loans/gold-loan",
+      "last_updated": "2026-12-01",
+      "keywords": ["gold loan", "jewellery", "ornaments", "18 carat", "24 carat", "foreclosure", "ltv"],
+      "chunks": [
+        {
+          "chunk_id": "gl-1",
+          "section": "Purity, Income Proof & Flexible Repayment",
+          "text": "AU Bank Gold Loans accept gold ornaments with purity between 18 and 24 carats, offering rapid valuation, flexible repayment tenures, simplified options for applicants without formal income proof within prescribed LTV caps, and transparent pre-payment guidelines."
+        }
+      ]
+    },
+    {
+      "doc_id": "safe-deposit-lockers",
+      "title": "Safe Deposit Locker Facility & Rental Charges",
+      "category": "Banking Services",
+      "url": "https://www.au.bank.in/personal-banking/services/safe-deposit-locker",
+      "last_updated": "2026-12-01",
+      "keywords": ["locker", "safe deposit", "vault", "nomination", "rental", "auto debit"],
+      "chunks": [
+        {
+          "chunk_id": "lock-1",
+          "section": "Locker Availability, Auto-Debit & Nomination",
+          "text": "AU Bank provides Safe Deposit Lockers across select branches at nominal annual rentals based on locker size and branch tier, with nomination facility, direct auto-debit from the linked AU account, and locker rental discounts on Royale and select Salary variants."
+        }
+      ]
     }
   ]
 }

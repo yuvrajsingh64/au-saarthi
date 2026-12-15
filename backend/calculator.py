@@ -156,8 +156,60 @@ def compute_fd_estimate(principal: float, years: float, senior: bool) -> Structu
 
 
 def maybe_build_structured_card(query: str) -> Optional[StructuredCard]:
-    """Detect deterministic calculation or multi-card comparison intents."""
+    """Detect deterministic calculation, comparison, or Guide-Me selector intents."""
     q = query.lower()
+
+    # 0. Guide-Me Selector for Savings Accounts / Credit Cards
+    if any(w in q for w in ("suitable", "which", "best", "guide me", "choose", "recommend")) and any(
+        w in q for w in ("savings", "account", "bachat", "khata")
+    ) and "salary" not in q:
+        rows = [
+            {
+                "variant": "AU Digital Savings",
+                "amb_requirement": "₹0 (Digital / Video KYC)",
+                "best_for": "Paperless instant opening & zero-fee online NEFT/RTGS/IMPS/UPI",
+                "key_benefit": "2.50%–7.00% p.a. incremental monthly interest payout",
+            },
+            {
+                "variant": "AU Value / Regular",
+                "amb_requirement": "₹2,000–₹5,000 AMB",
+                "best_for": "Everyday branch + digital banking with low balance commitment",
+                "key_benefit": "Full AU 0101 access + monthly savings interest",
+            },
+            {
+                "variant": "AU Platinum / Royale",
+                "amb_requirement": "Higher AMB / Total Relationship Value",
+                "best_for": "Dedicated Relationship Manager, locker discounts & higher ATM limits",
+                "key_benefit": "Visa Royale/Platinum debit limits up to ₹2L–₹4L/day",
+            },
+        ]
+        return StructuredCard(
+            card_type="guided_selector",
+            title="Guide-Me: AU Bank Savings Account Selector",
+            summary_text="Based on AU Bank's published savings account criteria, compare these variants by balance comfort and banking style:",
+            rows=rows,
+            doc_ids=["savings-account-variants", "fees-service-charges"],
+            verified_numbers=["₹0", "₹2,000", "₹5,000", "2.50%", "7.00%"],
+        )
+
+    if any(w in q for w in ("which", "best", "guide me", "choose", "suitable")) and "credit card" in q:
+        rows = [
+            {
+                "card": item["name"],
+                "annual_fee": item["annual_fee"],
+                "highlights": item["key_perk"],
+                "rates_controls": item["forex_or_rate"],
+            }
+            for item in CREDIT_CARD_CATALOG.values()
+        ]
+        return StructuredCard(
+            card_type="guided_selector",
+            title="Guide-Me: AU Bank Credit Card Selector",
+            summary_text="Choose an AU Credit Card based on your fee preference and travel/cashback usage:",
+            rows=rows,
+            doc_ids=["credit-card-lit", "credit-card-zenith-plus", "credit-card-vetta-altura"],
+            verified_numbers=["₹0", "₹4,999", "0.99%", "1.99%", "₹2,999", "₹199", "₹499"],
+        )
 
     # 1. Credit card comparison intent
     mentioned_cards = [key for key in CREDIT_CARD_CATALOG if re.search(rf"\b{key}\b", q)]

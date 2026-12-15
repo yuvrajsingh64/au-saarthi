@@ -60,6 +60,9 @@ SYNONYM_MAP: Dict[str, List[str]] = {
     "failed": ["customer", "care", "complaint", "grievance", "support"],
     "problem": ["customer", "care", "complaint", "grievance", "support"],
     "open": ["opening", "digital", "video", "kyc", "eligibility"],
+    "paisa": ["transfer", "limit", "upi"],
+    "bhej": ["transfer", "upi", "limit"],
+    "din": ["daily", "limit"],
     # Hindi Devanagari mappings
     "ब्याज": ["interest", "rate", "slab"],
     "खाता": ["savings", "account"],
@@ -72,6 +75,9 @@ SYNONYM_MAP: Dict[str, List[str]] = {
     "शिकायत": ["complaint", "grievance"],
     "केवाईसी": ["video", "kyc"],
     "धोखाधड़ी": ["fraud", "cyber"],
+    "यूपीआई": ["upi", "limit", "transfer"],
+    "दैनिक": ["daily", "limit"],
+    "सीमा": ["limit", "daily"],
 }
 
 ENTITY_KEYWORDS = {
