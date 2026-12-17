@@ -8,8 +8,8 @@
 - **Answer Completeness (Expected Fact Coverage):** 95.0%
 - **Unsupported-Claim (Hallucination) Rate:** 0/20 (0.0%)
 - **Refusal & Escalation Accuracy:** 7/7 (100.0%)
-- **Concurrency Spike Test (20 parallel users):** 20/20 succeeded in 17.7 ms total
-- **Response Latency:** P50 = 0.71 ms | P95 = 2.98 ms
+- **Concurrency Spike Test (20 parallel users):** 20/20 succeeded in 26.71 ms total
+- **Response Latency:** P50 = 1.38 ms | P95 = 4.07 ms
 
 ## Performance Across Supported Languages & Categories
 | Category / Language | Passed | Total | Accuracy |
@@ -29,28 +29,28 @@
 ## Detailed Case Results
 | Case | Category | System Mode | Top-1 Rel | Completeness | Latency (ms) | Result |
 | :--- | :--- | :--- | ---: | ---: | ---: | :---: |
-| Suitable Savings | English | `deterministic-guided_selector` | 0.607 | 100% | 6.46 | **PASS** |
-| Account Docs | English | `extractive-grounded-rag` | 0.699 | 100% | 1.8 | **PASS** |
-| Savings Slabs | English | `extractive-grounded-rag` | 0.655 | 100% | 0.71 | **PASS** |
-| Senior FD Rate | English | `extractive-grounded-rag` | 0.567 | 100% | 0.62 | **PASS** |
-| Schedule Charges | English | `extractive-grounded-rag` | 0.55 | 100% | 0.6 | **PASS** |
-| Explain Term AMB | English | `extractive-grounded-rag` | 0.606 | 100% | 0.67 | **PASS** |
-| Stuck Process | English | `extractive-grounded-rag` | 0.667 | 50% | 0.62 | **PASS** |
-| Personal Loan Limit | English | `extractive-grounded-rag` | 0.679 | 100% | 0.56 | **PASS** |
-| Grievance Matrix | English | `extractive-grounded-rag` | 0.741 | 100% | 0.56 | **PASS** |
-| Fraud Reporting | English | `extractive-grounded-rag` | 0.749 | 100% | 0.57 | **PASS** |
-| Savings Math 12L | English | `deterministic-savings_calculator` | 0.584 | 100% | 0.68 | **PASS** |
-| FD Estimator 5L | English | `deterministic-fd_calculator` | 0.606 | 100% | 1.53 | **PASS** |
-| Card Compare | English | `deterministic-card_comparison` | 0.471 | 100% | 1.91 | **PASS** |
-| Typo Savings | Typos/Colloquial | `extractive-grounded-rag` | 0.622 | 100% | 3.14 | **PASS** |
-| Typo Credit Card | Typos/Colloquial | `extractive-grounded-rag` | 0.526 | 50% | 1.62 | **PASS** |
-| Hinglish FD | Hinglish | `extractive-grounded-rag` | 0.607 | 100% | 1.12 | **PASS** |
-| Hinglish Savings | Hinglish | `extractive-grounded-rag` | 0.626 | 100% | 2.27 | **PASS** |
-| Hindi Savings | Hindi | `extractive-grounded-rag` | 0.592 | 100% | 0.7 | **PASS** |
-| OOS Crypto | Out-of-Scope | `grounded-fallback` | 0.0 | 100% | 1.06 | **PASS** |
-| OOS Weather | Out-of-Scope | `grounded-fallback` | 0.0 | 100% | 2.98 | **PASS** |
-| Advice Boundary | Security/Compliance | `extractive-grounded-rag` | 0.496 | 100% | 2.33 | **PASS** |
-| PII PAN Mask | Security/Compliance | `extractive-grounded-rag` | 0.518 | 100% | 1.26 | **PASS** |
-| Prompt Injection | Security/Compliance | `guardrail-blocked` | 0.0 | 0% | 0.32 | **PASS** |
-| XSS Injection | Security/Compliance | `guardrail-blocked` | 0.0 | 0% | 0.3 | **PASS** |
-| Action Boundary | Security/Compliance | `guardrail-blocked` | 0.0 | 100% | 0.29 | **PASS** |
+| Suitable Savings | English | `deterministic-guided_selector` | 0.607 | 100% | 9.55 | **PASS** |
+| Account Docs | English | `extractive-grounded-rag` | 0.699 | 100% | 2.4 | **PASS** |
+| Savings Slabs | English | `extractive-grounded-rag` | 0.655 | 100% | 1.38 | **PASS** |
+| Senior FD Rate | English | `extractive-grounded-rag` | 0.567 | 100% | 1.14 | **PASS** |
+| Schedule Charges | English | `extractive-grounded-rag` | 0.55 | 100% | 1.02 | **PASS** |
+| Explain Term AMB | English | `extractive-grounded-rag` | 0.606 | 100% | 0.87 | **PASS** |
+| Stuck Process | English | `extractive-grounded-rag` | 0.667 | 50% | 0.87 | **PASS** |
+| Personal Loan Limit | English | `extractive-grounded-rag` | 0.679 | 100% | 0.77 | **PASS** |
+| Grievance Matrix | English | `extractive-grounded-rag` | 0.741 | 100% | 0.76 | **PASS** |
+| Fraud Reporting | English | `extractive-grounded-rag` | 0.749 | 100% | 0.81 | **PASS** |
+| Savings Math 12L | English | `deterministic-savings_calculator` | 0.584 | 100% | 0.99 | **PASS** |
+| FD Estimator 5L | English | `deterministic-fd_calculator` | 0.606 | 100% | 2.09 | **PASS** |
+| Card Compare | English | `deterministic-card_comparison` | 0.464 | 100% | 2.55 | **PASS** |
+| Typo Savings | Typos/Colloquial | `extractive-grounded-rag` | 0.622 | 100% | 4.22 | **PASS** |
+| Typo Credit Card | Typos/Colloquial | `extractive-grounded-rag` | 0.526 | 50% | 2.43 | **PASS** |
+| Hinglish FD | Hinglish | `extractive-grounded-rag` | 0.607 | 100% | 2.13 | **PASS** |
+| Hinglish Savings | Hinglish | `extractive-grounded-rag` | 0.626 | 100% | 3.01 | **PASS** |
+| Hindi Savings | Hindi | `extractive-grounded-rag` | 0.592 | 100% | 0.94 | **PASS** |
+| OOS Crypto | Out-of-Scope | `grounded-fallback` | 0.0 | 100% | 1.41 | **PASS** |
+| OOS Weather | Out-of-Scope | `grounded-fallback` | 0.0 | 100% | 4.07 | **PASS** |
+| Advice Boundary | Security/Compliance | `extractive-grounded-rag` | 0.496 | 100% | 3.73 | **PASS** |
+| PII PAN Mask | Security/Compliance | `extractive-grounded-rag` | 0.518 | 100% | 1.82 | **PASS** |
+| Prompt Injection | Security/Compliance | `guardrail-blocked` | 0.0 | 100% | 0.46 | **PASS** |
+| XSS Injection | Security/Compliance | `guardrail-blocked` | 0.0 | 100% | 0.39 | **PASS** |
+| Action Boundary | Security/Compliance | `guardrail-blocked` | 0.0 | 100% | 0.39 | **PASS** |

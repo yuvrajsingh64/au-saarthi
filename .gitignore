@@ -10,6 +10,8 @@ venv/
 AUreka_Pitch_Deck_AU_Saarthi.pdf
 submission/ACTION_PLAN_DEC7_TO_DEC9.md
 submission/HACKEREARTH_EXACT_FORM.md
+submission/PROTOTYPE_EXACT_FORM.md
+submission/*.zip
 submission/IDEATION_SUBMISSION.md
 submission/AUreka_Ideation_Proposal.docx
 submission/generate_docx.py

@@ -74,7 +74,13 @@ def run_benchmark() -> None:
 
         dbg = data.get("retrieval_debug", [])
         top_sc = dbg[0]["score"] if dbg else 0.0
-        combined_text = (data.get("answer", "") + " " + (data["guardrails"].get("policy_notice") or "")).lower()
+        combined_text = (
+            data.get("answer", "")
+            + " "
+            + (data["guardrails"].get("policy_notice") or "")
+            + " "
+            + (data["guardrails"].get("block_reason") or "")
+        ).lower()
         if data.get("structured_card"):
             combined_text += " " + str(data["structured_card"]).lower()
 
