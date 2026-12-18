@@ -5,6 +5,9 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+~$*
+*.tmp
+submission/AU_Saarthi_Phase3_Presentation.pptx
 
 # Root convenience copy & internal hackathon planning/form-copy files
 AUreka_Pitch_Deck_AU_Saarthi.pdf

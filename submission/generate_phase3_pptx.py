@@ -1,4 +1,4 @@
-"""Generate executive AU-Bank-branded Phase 3 16:9 PowerPoint presentation (.pptx)."""
+"""Generate sleek Midnight Navy + Cobalt + Emerald Phase 3 16:9 PowerPoint presentation (.pptx)."""
 
 from __future__ import annotations
 
@@ -7,20 +7,22 @@ from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import PP_ALIGN
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
-AU_DARK = RGBColor(0x3A, 0x0F, 0x44)
-AU_PURPLE = RGBColor(0x5B, 0x1F, 0x69)
-AU_CARD_DARK = RGBColor(0x4D, 0x17, 0x5A)
-AU_ORANGE = RGBColor(0xF3, 0x70, 0x21)
-GREEN = RGBColor(0x15, 0x80, 0x3D)
-BG_LIGHT = RGBColor(0xF7, 0xF4, 0xFA)
+NAVY = RGBColor(0x0F, 0x17, 0x2A)       # Deep Midnight Slate
+NAVY_CARD = RGBColor(0x1E, 0x29, 0x3B)  # Elevated Slate Card
+NAVY_BORDER = RGBColor(0x33, 0x41, 0x55)
+COBALT = RGBColor(0x25, 0x63, 0xEB)     # Primary Accent Blue
+SKY = RGBColor(0x38, 0xBD, 0xF8)        # Light Sky Accent on Dark
+AMBER = RGBColor(0xEA, 0x58, 0x0C)      # Crisp Warm Highlight
+EMERALD = RGBColor(0x05, 0x96, 0x69)    # Verified / Pass Green
+BG_LIGHT = RGBColor(0xF8, 0xFA, 0xFC)   # Clean Off-White Canvas
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-TEXT_DARK = RGBColor(0x1F, 0x16, 0x26)
-MUTED = RGBColor(0x64, 0x58, 0x6D)
-BORDER = RGBColor(0xE2, 0xD6, 0xEA)
-LAVENDER_SOFT = RGBColor(0xF2, 0xEA, 0xF6)
+TEXT_DARK = RGBColor(0x1E, 0x29, 0x3B)
+MUTED = RGBColor(0x64, 0x74, 0x8B)
+BORDER = RGBColor(0xE2, 0xE8, 0xF0)
+ICE_BLUE = RGBColor(0xEF, 0xF6, 0xFF)
 
 
 def _set_bg(slide, color: RGBColor) -> None:
@@ -30,98 +32,108 @@ def _set_bg(slide, color: RGBColor) -> None:
 
 
 def _add_top_ribbon(slide, dark: bool = False) -> None:
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.09))
+    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.08))
     bar.fill.solid()
-    bar.fill.fore_color.rgb = AU_ORANGE if dark else AU_PURPLE
+    bar.fill.fore_color.rgb = COBALT if dark else NAVY
     bar.line.fill.background()
 
 
 def _add_header(slide, kicker: str, title: str, dark: bool = False) -> None:
     _add_top_ribbon(slide, dark=dark)
-    pill = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.65), Inches(0.32), Inches(2.95), Inches(0.32))
+    pill = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.65), Inches(0.32), Inches(2.85), Inches(0.32))
+    pill.adjustments[0] = 0.5
     pill.fill.solid()
-    pill.fill.fore_color.rgb = AU_ORANGE if dark else LAVENDER_SOFT
+    pill.fill.fore_color.rgb = COBALT if dark else ICE_BLUE
     pill.line.fill.background()
     tf_p = pill.text_frame
+    tf_p.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf_p.margin_left = Inches(0.12)
-    tf_p.margin_top = Inches(0.03)
+    tf_p.margin_top = tf_p.margin_bottom = 0
     p_k = tf_p.paragraphs[0]
+    p_k.alignment = PP_ALIGN.CENTER
     p_k.text = kicker.upper()
     p_k.font.size = Pt(10)
     p_k.font.bold = True
-    p_k.font.color.rgb = WHITE if dark else AU_PURPLE
+    p_k.font.color.rgb = WHITE if dark else COBALT
 
-    tb_r = slide.shapes.add_textbox(Inches(9.8), Inches(0.32), Inches(2.9), Inches(0.32))
+    tb_r = slide.shapes.add_textbox(Inches(9.6), Inches(0.32), Inches(3.08), Inches(0.32))
     tf_r = tb_r.text_frame
-    tf_r.margin_top = Inches(0.03)
+    tf_r.margin_top = 0
     p_r = tf_r.paragraphs[0]
     p_r.alignment = PP_ALIGN.RIGHT
-    p_r.text = "AU Saarthi • AUreka 2026"
+    p_r.text = "AU Saarthi  •  AUreka 2026"
     p_r.font.size = Pt(10.5)
     p_r.font.bold = True
-    p_r.font.color.rgb = RGBColor(0xE2, 0xD6, 0xEA) if dark else MUTED
+    p_r.font.color.rgb = RGBColor(0x94, 0xA3, 0xB8) if dark else MUTED
 
-    tb_t = slide.shapes.add_textbox(Inches(0.65), Inches(0.72), Inches(12.05), Inches(0.55))
+    tb_t = slide.shapes.add_textbox(Inches(0.65), Inches(0.72), Inches(12.03), Inches(0.55))
     tf_t = tb_t.text_frame
     tf_t.margin_left = tf_t.margin_top = 0
     p_t = tf_t.paragraphs[0]
+    p_t.alignment = PP_ALIGN.LEFT
     p_t.text = title
     p_t.font.size = Pt(24)
     p_t.font.bold = True
-    p_t.font.color.rgb = WHITE if dark else AU_DARK
+    p_t.font.color.rgb = WHITE if dark else NAVY
 
 
 def _add_footer(slide, left_text: str, slide_num: int, total: int, dark: bool = False) -> None:
     line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.65), Inches(6.98), Inches(12.03), Inches(0.015))
     line.fill.solid()
-    line.fill.fore_color.rgb = RGBColor(0x5E, 0x2A, 0x6B) if dark else BORDER
+    line.fill.fore_color.rgb = NAVY_BORDER if dark else BORDER
     line.line.fill.background()
 
     tb = slide.shapes.add_textbox(Inches(0.65), Inches(7.05), Inches(12.03), Inches(0.3))
     tf = tb.text_frame
     tf.margin_left = tf.margin_top = 0
     p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.LEFT
     p.text = f"{left_text}   •   Slide {slide_num} of {total}"
     p.font.size = Pt(10.5)
-    p.font.color.rgb = RGBColor(0xD8, 0xC6, 0xE2) if dark else MUTED
+    p.font.color.rgb = RGBColor(0x94, 0xA3, 0xB8) if dark else MUTED
 
 
-def _add_kpi_tile(slide, left: float, top: float, w: float, h: float, big_val: str, label: str, sub: str, accent: RGBColor = AU_ORANGE, dark: bool = False) -> None:
+def _add_kpi_tile(slide, left: float, top: float, w: float, h: float, big_val: str, label: str, sub: str, accent: RGBColor = COBALT, dark: bool = False) -> None:
     card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(w), Inches(h))
+    card.adjustments[0] = 0.06
     card.fill.solid()
-    card.fill.fore_color.rgb = AU_CARD_DARK if dark else WHITE
-    card.line.color.rgb = RGBColor(0x74, 0x36, 0x84) if dark else BORDER
+    card.fill.fore_color.rgb = NAVY_CARD if dark else WHITE
+    card.line.color.rgb = NAVY_BORDER if dark else BORDER
     card.line.width = Pt(1)
 
-    strip = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(left + 0.08), Inches(top + 0.02), Inches(w - 0.16), Inches(0.06))
+    strip = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(left + 0.02), Inches(top + 0.01), Inches(w - 0.04), Inches(0.06))
     strip.fill.solid()
     strip.fill.fore_color.rgb = accent
     strip.line.fill.background()
 
     tf = card.text_frame
     tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf.margin_left = Inches(0.18)
     tf.margin_right = Inches(0.18)
-    tf.margin_top = Inches(0.18)
+    tf.margin_top = Inches(0.12)
 
     p0 = tf.paragraphs[0]
+    p0.alignment = PP_ALIGN.CENTER
     p0.text = big_val
-    p0.font.size = Pt(28)
+    p0.font.size = Pt(30)
     p0.font.bold = True
-    p0.font.color.rgb = WHITE if dark else AU_PURPLE
-    p0.space_after = Pt(2)
+    p0.font.color.rgb = WHITE if dark else NAVY
+    p0.space_after = Pt(4)
 
     p1 = tf.add_paragraph()
+    p1.alignment = PP_ALIGN.CENTER
     p1.text = label
     p1.font.size = Pt(12.5)
     p1.font.bold = True
-    p1.font.color.rgb = RGBColor(0xFF, 0xD9, 0xBF) if dark else TEXT_DARK
+    p1.font.color.rgb = SKY if dark else COBALT
     p1.space_after = Pt(2)
 
     p2 = tf.add_paragraph()
+    p2.alignment = PP_ALIGN.CENTER
     p2.text = sub
     p2.font.size = Pt(10.5)
-    p2.font.color.rgb = RGBColor(0xD8, 0xC6, 0xE2) if dark else MUTED
+    p2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1) if dark else MUTED
 
 
 def _add_card(
@@ -133,13 +145,14 @@ def _add_card(
     heading: str,
     bullets: list[str],
     badge: str | None = None,
-    accent: RGBColor = AU_PURPLE,
+    accent: RGBColor = COBALT,
     dark: bool = False,
 ) -> None:
     shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
+    shape.adjustments[0] = 0.04
     shape.fill.solid()
-    shape.fill.fore_color.rgb = AU_CARD_DARK if dark else WHITE
-    shape.line.color.rgb = RGBColor(0x74, 0x36, 0x84) if dark else BORDER
+    shape.fill.fore_color.rgb = NAVY_CARD if dark else WHITE
+    shape.line.color.rgb = NAVY_BORDER if dark else BORDER
     shape.line.width = Pt(1)
 
     bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(left + 0.01), Inches(top + 0.14), Inches(0.06), Inches(height - 0.28))
@@ -149,38 +162,43 @@ def _add_card(
 
     tf = shape.text_frame
     tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.TOP
     tf.margin_left = Inches(0.24)
-    tf.margin_right = Inches(0.20)
-    tf.margin_top = Inches(0.16)
+    tf.margin_right = Inches(0.22)
+    tf.margin_top = Inches(0.20)
+    tf.margin_bottom = Inches(0.14)
 
     if badge:
-        circ = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(left + 0.22), Inches(top + 0.16), Inches(0.38), Inches(0.38))
+        circ = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(left + 0.22), Inches(top + 0.18), Inches(0.36), Inches(0.36))
         circ.fill.solid()
-        circ.fill.fore_color.rgb = AU_ORANGE
+        circ.fill.fore_color.rgb = accent
         circ.line.fill.background()
         ctf = circ.text_frame
-        ctf.margin_left = ctf.margin_right = ctf.margin_top = 0
+        ctf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        ctf.margin_left = ctf.margin_right = ctf.margin_top = ctf.margin_bottom = 0
         cp = ctf.paragraphs[0]
         cp.alignment = PP_ALIGN.CENTER
         cp.text = badge
-        cp.font.size = Pt(12)
+        cp.font.size = Pt(11.5)
         cp.font.bold = True
         cp.font.color.rgb = WHITE
-        tf.margin_left = Inches(0.70)
+        tf.margin_left = Inches(0.68)
 
     p0 = tf.paragraphs[0]
+    p0.alignment = PP_ALIGN.LEFT
     p0.text = heading
     p0.font.size = Pt(15)
     p0.font.bold = True
-    p0.font.color.rgb = WHITE if dark else AU_DARK
-    p0.space_after = Pt(6)
+    p0.font.color.rgb = WHITE if dark else NAVY
+    p0.space_after = Pt(8)
 
     for b in bullets:
         p = tf.add_paragraph()
-        p.text = f"• {b}"
+        p.alignment = PP_ALIGN.LEFT
+        p.text = f"•  {b}"
         p.font.size = Pt(12.2)
-        p.font.color.rgb = RGBColor(0xED, 0xE4, 0xF2) if dark else TEXT_DARK
-        p.space_after = Pt(4)
+        p.font.color.rgb = RGBColor(0xE2, 0xE8, 0xF0) if dark else TEXT_DARK
+        p.space_after = Pt(6)
 
 
 def build_presentation(out_path: Path, charts_dir: Path) -> None:
@@ -190,50 +208,49 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
     blank = prs.slide_layouts[6]
     total = 10
 
-    # Slide 1: Executive Cover (AU Bank Dark Aubergine + Tangerine)
+    # Slide 1: Sleek Midnight Navy + Cobalt Executive Cover
     s1 = prs.slides.add_slide(blank)
-    _set_bg(s1, AU_DARK)
+    _set_bg(s1, NAVY)
     _add_top_ribbon(s1, dark=True)
 
-    # Subtle decorative right accent circle
-    deco = s1.shapes.add_shape(MSO_SHAPE.OVAL, Inches(10.6), Inches(-1.1), Inches(4.2), Inches(4.2))
-    deco.fill.solid()
-    deco.fill.fore_color.rgb = AU_PURPLE
-    deco.line.fill.background()
-
-    pill1 = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.75), Inches(0.85), Inches(4.9), Inches(0.36))
+    pill1 = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.75), Inches(0.92), Inches(4.95), Inches(0.36))
+    pill1.adjustments[0] = 0.5
     pill1.fill.solid()
-    pill1.fill.fore_color.rgb = AU_ORANGE
+    pill1.fill.fore_color.rgb = COBALT
     pill1.line.fill.background()
-    p_tag = pill1.text_frame.paragraphs[0]
+    tf_p1 = pill1.text_frame
+    tf_p1.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p_tag = tf_p1.paragraphs[0]
     p_tag.alignment = PP_ALIGN.CENTER
     p_tag.text = "AUREKA 2026  •  PROTOTYPE SUBMISSION (UC1)"
     p_tag.font.size = Pt(11)
     p_tag.font.bold = True
     p_tag.font.color.rgb = WHITE
 
-    tb = s1.shapes.add_textbox(Inches(0.75), Inches(1.42), Inches(11.6), Inches(2.25))
+    tb = s1.shapes.add_textbox(Inches(0.75), Inches(1.52), Inches(11.8), Inches(2.2))
     tf = tb.text_frame
     tf.word_wrap = True
     p_title = tf.paragraphs[0]
+    p_title.alignment = PP_ALIGN.LEFT
     p_title.text = "AU Saarthi"
     p_title.font.size = Pt(58)
     p_title.font.bold = True
     p_title.font.color.rgb = WHITE
-    p_title.space_after = Pt(8)
+    p_title.space_after = Pt(10)
 
     p_sub = tf.add_paragraph()
+    p_sub.alignment = PP_ALIGN.LEFT
     p_sub.text = (
         "Claim-Verified Conversational Search, Deterministic Slab Calculators, "
         "and 3-in-1 Embeddable Widget for AU Small Finance Bank"
     )
     p_sub.font.size = Pt(20)
-    p_sub.font.color.rgb = RGBColor(0xEB, 0xDF, 0xF2)
+    p_sub.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
-    _add_kpi_tile(s1, 0.75, 4.15, 2.8, 1.85, "200 / 200", "Prototype Eval Pass", "Includes 40/40 held-out split", AU_ORANGE, dark=True)
-    _add_kpi_tile(s1, 3.8, 4.15, 2.8, 1.85, "0.0%", "Hallucination Rate", "172/172 claims verified", GREEN, dark=True)
-    _add_kpi_tile(s1, 6.85, 4.15, 2.8, 1.85, "25 / 25", "Parallel Users", "Completed in 23.08 ms", AU_ORANGE, dark=True)
-    _add_kpi_tile(s1, 9.9, 4.15, 2.7, 1.85, "1-Line", "Drop-In SDK", "<script> + npm + Ctrl+K", RGBColor(0xC0, 0x84, 0xFC), dark=True)
+    _add_kpi_tile(s1, 0.75, 4.18, 2.8, 1.85, "200 / 200", "Prototype Eval Pass", "Includes 40/40 held-out split", COBALT, dark=True)
+    _add_kpi_tile(s1, 3.8, 4.18, 2.8, 1.85, "0.0%", "Hallucination Rate", "172/172 claims verified", EMERALD, dark=True)
+    _add_kpi_tile(s1, 6.85, 4.18, 2.8, 1.85, "25 / 25", "Parallel Users", "Completed in 23.08 ms", AMBER, dark=True)
+    _add_kpi_tile(s1, 9.9, 4.18, 2.7, 1.85, "1-Line", "Drop-In SDK", "<script> + npm + Ctrl+K", SKY, dark=True)
 
     _add_footer(s1, "Team: Yuvraj Singh & Divya Patel  •  github.com/yuvrajsingh64/au-saarthi", 1, total, dark=True)
 
@@ -242,9 +259,9 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
     _set_bg(s2, BG_LIGHT)
     _add_header(s2, "1. Problem & Opportunity", "Why 3,000+ AU Bank Pages Need More Than a Generic Chatbot")
 
-    _add_kpi_tile(s2, 0.65, 1.4, 3.8, 1.5, "3,000+", "Live Website Pages", "Products, slabs, fees, KYC & RBI disclosures", AU_PURPLE)
-    _add_kpi_tile(s2, 4.76, 1.4, 3.8, 1.5, "0%", "Tolerance for Rate Errors", "Wrong interest or fee creates compliance risk", AU_ORANGE)
-    _add_kpi_tile(s2, 8.88, 1.4, 3.8, 1.5, "3 Modes", "Chat + Ctrl+K + Voice", "Works in English, Hinglish, Hindi & Typos", GREEN)
+    _add_kpi_tile(s2, 0.65, 1.4, 3.8, 1.5, "3,000+", "Live Website Pages", "Products, slabs, fees, KYC & RBI disclosures", COBALT)
+    _add_kpi_tile(s2, 4.76, 1.4, 3.8, 1.5, "0%", "Tolerance for Rate Errors", "Wrong interest or fee creates compliance risk", AMBER)
+    _add_kpi_tile(s2, 8.88, 1.4, 3.8, 1.5, "3 Modes", "Chat + Ctrl+K + Voice", "Works in English, Hinglish, Hindi & Typos", EMERALD)
 
     tbl = s2.shapes.add_table(5, 3, Inches(0.65), Inches(3.15), Inches(12.03), Inches(3.55)).table
     tbl.columns[0].width = Inches(3.5)
@@ -260,16 +277,18 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
     for r_i, row in enumerate(rows2):
         for c_i, val in enumerate(row):
             cell = tbl.cell(r_i, c_i)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.fill.solid()
-            cell.fill.fore_color.rgb = AU_DARK if r_i == 0 else (WHITE if r_i % 2 == 1 else LAVENDER_SOFT)
+            cell.fill.fore_color.rgb = NAVY if r_i == 0 else (WHITE if r_i % 2 == 1 else ICE_BLUE)
             p = cell.text_frame.paragraphs[0]
+            p.alignment = PP_ALIGN.LEFT
             p.text = val
             p.font.size = Pt(12.2)
             p.font.bold = r_i == 0 or c_i == 2
-            p.font.color.rgb = WHITE if r_i == 0 else (GREEN if c_i == 2 else TEXT_DARK)
+            p.font.color.rgb = WHITE if r_i == 0 else (EMERALD if c_i == 2 else TEXT_DARK)
     _add_footer(s2, "Problem Statement & Proposed Solution Fit", 2, total)
 
-    # Slide 3: 4 Core Innovations (Numbered Circular Badges)
+    # Slide 3: 4 Core Innovations
     s3 = prs.slides.add_slide(blank)
     _set_bg(s3, BG_LIGHT)
     _add_header(s3, "2. Core Innovations", "Four Banking-Specific Capabilities Built Into Our Working Prototype")
@@ -282,7 +301,7 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "Computes AU Bank's incremental savings slabs (2.50%–7.00%) deterministically.",
             "Zero LLM arithmetic guesswork; every figure stays audit-verified.",
         ],
-        badge="01", accent=AU_ORANGE,
+        badge="01", accent=AMBER,
     )
     _add_card(
         s3, 6.8, 1.45, 5.88, 2.5,
@@ -292,7 +311,7 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "Expandable Evidence toggle quotes exact approved paragraph + date.",
             "Out-of-scope queries trigger a safe refusal (0% hallucination rate).",
         ],
-        badge="02", accent=GREEN,
+        badge="02", accent=EMERALD,
     )
     _add_card(
         s3, 0.65, 4.18, 5.85, 2.5,
@@ -302,7 +321,7 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "Shadow DOM prevents CSS leaks into any au.bank.in web template.",
             "Configurable brandColor, placement & welcome text via <script> or npm.",
         ],
-        badge="03", accent=AU_PURPLE,
+        badge="03", accent=COBALT,
     )
     _add_card(
         s3, 6.8, 4.18, 5.88, 2.5,
@@ -312,7 +331,7 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "Unanswered queries (PII masked) log automatically to /api/v1/admin/gaps.",
             "Helps AU Bank's content team spot missing FAQs in real time.",
         ],
-        badge="04", accent=AU_ORANGE,
+        badge="04", accent=AMBER,
     )
     _add_footer(s3, "Every innovation above is live and unit-tested in our repo", 3, total)
 
@@ -322,53 +341,53 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
     _add_header(s4, "3. Technical Architecture", "Modular RAG Pipeline + Cost-Safe Serverless AWS Design")
     s4.shapes.add_picture(str(charts_dir / "arch_diagram.png"), Inches(0.65), Inches(1.38), width=Inches(12.03))
     _add_card(
-        s4, 0.65, 5.45, 3.85, 1.32,
+        s4, 0.65, 5.42, 3.85, 1.38,
         "21 Pages -> 3,000+ Scale",
         ["SHA-256 delta sync + /admin/rollback", "Cloudflare-safe local/S3 ingestion"],
-        accent=AU_PURPLE,
+        accent=COBALT,
     )
     _add_card(
-        s4, 4.74, 5.45, 3.85, 1.32,
+        s4, 4.74, 5.42, 3.85, 1.38,
         "Multi-Provider LLM Ready",
         ["Amazon Bedrock, OpenAI (SSM), Gemini", "Falls back cleanly to $0 Extractive RAG"],
-        accent=AU_ORANGE,
+        accent=AMBER,
     )
     _add_card(
-        s4, 8.83, 5.45, 3.85, 1.32,
+        s4, 8.83, 5.42, 3.85, 1.38,
         "Searce $100 Budget Safe",
         ["Lambda + HTTP API + DynamoDB + S3", "Zero OpenSearch Serverless / NAT / EKS"],
-        accent=GREEN,
+        accent=EMERALD,
     )
     _add_footer(s4, "Infrastructure-as-Code ready in infra/template.yaml (ap-south-1)", 4, total)
 
-    # Slide 5: Live Demo 1 — Browser-Framed Screenshot
+    # Slide 5: Live Demo 1
     s5 = prs.slides.add_slide(blank)
     _set_bg(s5, BG_LIGHT)
     _add_header(s5, "4. Live Demo (1/3)", "Deterministic ₹12L Incremental Savings Math & Source Proof")
     s5.shapes.add_picture(str(charts_dir / "framed_demo_slab12l.png"), Inches(0.65), Inches(1.38), width=Inches(8.55))
-    _add_card(s5, 9.4, 1.38, 3.28, 1.65, "Exact 4-Slab Calculation", ["₹12,00,000 -> ₹43,500/yr", "Effective yield: 3.62% p.a."], badge="01", accent=AU_ORANGE)
-    _add_card(s5, 9.4, 3.20, 3.28, 1.65, "Zero LLM Guesswork", ["Table computed in Python", "Verified against slab rates"], badge="02", accent=AU_PURPLE)
-    _add_card(s5, 9.4, 5.02, 3.28, 1.68, "Verbatim Source Quote", ["Official au.bank.in URL", "Updated date: 2026-12-01"], badge="03", accent=GREEN)
+    _add_card(s5, 9.4, 1.38, 3.28, 1.65, "Exact 4-Slab Calculation", ["₹12,00,000 -> ₹43,500/yr", "Effective yield: 3.62% p.a."], badge="01", accent=AMBER)
+    _add_card(s5, 9.4, 3.20, 3.28, 1.65, "Zero LLM Guesswork", ["Table computed in Python", "Verified against slab rates"], badge="02", accent=COBALT)
+    _add_card(s5, 9.4, 5.02, 3.28, 1.68, "Verbatim Source Quote", ["Official au.bank.in URL", "Updated date: 2026-12-01"], badge="03", accent=EMERALD)
     _add_footer(s5, "Captured from live server: http://127.0.0.1:5050/?demo=slab12l", 5, total)
 
-    # Slide 6: Live Demo 2 — Hinglish Widget & Retrieval Inspector
+    # Slide 6: Live Demo 2
     s6 = prs.slides.add_slide(blank)
     _set_bg(s6, BG_LIGHT)
     _add_header(s6, "5. Live Demo (2/3)", "Shadow-DOM Widget: Hinglish Query, Voice & Retrieval Scores")
     s6.shapes.add_picture(str(charts_dir / "framed_demo_widget.png"), Inches(0.65), Inches(1.38), width=Inches(8.55))
-    _add_card(s6, 9.4, 1.38, 3.28, 1.65, "Hinglish + Senior FD", ["'FD ka byaj kitna milta hai?'", "Quotes 7.40% / 7.90% p.a."], badge="01", accent=AU_PURPLE)
-    _add_card(s6, 9.4, 3.20, 3.28, 1.65, "Claim-Verified + Voice", ["5 figures verified in reply", "Listen TTS + Evidence toggle"], badge="02", accent=GREEN)
-    _add_card(s6, 9.4, 5.02, 3.28, 1.68, "Hybrid Score Transparency", ["BM25: 0.7936 | Cos: 0.3783", "End-to-end latency: 2.27 ms"], badge="03", accent=AU_ORANGE)
+    _add_card(s6, 9.4, 1.38, 3.28, 1.65, "Hinglish + Senior FD", ["'FD ka byaj kitna milta hai?'", "Quotes 7.40% / 7.90% p.a."], badge="01", accent=COBALT)
+    _add_card(s6, 9.4, 3.20, 3.28, 1.65, "Claim-Verified + Voice", ["5 figures verified in reply", "Listen TTS + Evidence toggle"], badge="02", accent=EMERALD)
+    _add_card(s6, 9.4, 5.02, 3.28, 1.68, "Hybrid Score Transparency", ["BM25: 0.7936 | Cos: 0.3783", "End-to-end latency: 2.27 ms"], badge="03", accent=AMBER)
     _add_footer(s6, "Captured from live server: http://127.0.0.1:5050/?demo=widget", 6, total)
 
-    # Slide 7: Live Demo 3 — Security Guardrails & Audit Log
+    # Slide 7: Live Demo 3
     s7 = prs.slides.add_slide(blank)
     _set_bg(s7, BG_LIGHT)
     _add_header(s7, "6. Live Demo (3/3)", "Prompt-Injection Block, Audit Telemetry & 1-Line Integration")
     s7.shapes.add_picture(str(charts_dir / "framed_demo_guardrail.png"), Inches(0.65), Inches(1.38), width=Inches(8.55))
-    _add_card(s7, 9.4, 1.38, 3.28, 1.65, "0.12 ms Security Block", ["Stops jailbreaks & XSS", "Intercepted pre-retrieval"], badge="01", accent=AU_ORANGE)
-    _add_card(s7, 9.4, 3.20, 3.28, 1.65, "Sanitized Audit & Cost", ["Tracks Grounded, Blocked", "Cache hits & Cost / 1k chats"], badge="02", accent=AU_PURPLE)
-    _add_card(s7, 9.4, 5.02, 3.28, 1.68, "1-Line Deployment", ["Drop-in <script> snippet", "Or @aureka/au-search-widget"], badge="03", accent=GREEN)
+    _add_card(s7, 9.4, 1.38, 3.28, 1.65, "0.12 ms Security Block", ["Stops jailbreaks & XSS", "Intercepted pre-retrieval"], badge="01", accent=AMBER)
+    _add_card(s7, 9.4, 3.20, 3.28, 1.65, "Sanitized Audit & Cost", ["Tracks Grounded, Blocked", "Cache hits & Cost / 1k chats"], badge="02", accent=COBALT)
+    _add_card(s7, 9.4, 5.02, 3.28, 1.68, "1-Line Deployment", ["Drop-in <script> snippet", "Or @aureka/au-search-widget"], badge="03", accent=EMERALD)
     _add_footer(s7, "Captured from live server: http://127.0.0.1:5050/?demo=guardrail", 7, total)
 
     # Slide 8: Quantitative Benchmark Visuals
@@ -376,10 +395,10 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
     _set_bg(s8, BG_LIGHT)
     _add_header(s8, "7. Measured Performance", "200-Question Evaluation Suite & Section 6–7 Benchmark Results")
     s8.shapes.add_picture(str(charts_dir / "benchmark_chart.png"), Inches(0.65), Inches(1.42), width=Inches(6.85))
-    _add_kpi_tile(s8, 7.75, 1.42, 2.38, 1.55, "14 / 14", "Unit Tests", "Includes Lambda & cache", GREEN)
-    _add_kpi_tile(s8, 10.3, 1.42, 2.38, 1.55, "25 / 25", "Sec 6–7 Suite", "Rel: 0.608 | Comp: 95%", AU_PURPLE)
-    _add_kpi_tile(s8, 7.75, 3.15, 2.38, 1.55, "1.25 ms", "P50 Latency", "P95 = 3.05 ms local", AU_ORANGE)
-    _add_kpi_tile(s8, 10.3, 3.15, 2.38, 1.55, "0.0%", "Hallucinations", "172/172 claims verified", GREEN)
+    _add_kpi_tile(s8, 7.75, 1.42, 2.38, 1.55, "14 / 14", "Unit Tests", "Includes Lambda & cache", EMERALD)
+    _add_kpi_tile(s8, 10.3, 1.42, 2.38, 1.55, "25 / 25", "Sec 6–7 Suite", "Rel: 0.608 | Comp: 95%", COBALT)
+    _add_kpi_tile(s8, 7.75, 3.15, 2.38, 1.55, "1.25 ms", "P50 Latency", "P95 = 3.05 ms local", AMBER)
+    _add_kpi_tile(s8, 10.3, 3.15, 2.38, 1.55, "0.0%", "Hallucinations", "172/172 claims verified", EMERALD)
     _add_card(
         s8, 7.75, 4.90, 4.93, 1.85,
         "Concurrency & Reproducibility",
@@ -387,7 +406,7 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "25 parallel user threads succeeded in 23.08 ms total.",
             "Full scripts & reports in eval/BENCHMARK_200_REPORT.md.",
         ],
-        accent=AU_DARK,
+        accent=NAVY,
     )
     _add_footer(s8, "All metrics measured directly against the live codebase (zero mocked outputs)", 8, total)
 
@@ -403,7 +422,7 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "Ingests allowlisted/saved exports without bypassing anti-bot gates.",
             "Docker + Render blueprint + AWS SAM (ap-south-1) included.",
         ],
-        accent=GREEN,
+        accent=EMERALD,
     )
 
     tbl9 = s9.shapes.add_table(7, 2, Inches(6.55), Inches(1.45), Inches(6.13), Inches(5.3)).table
@@ -421,9 +440,11 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
     for r_i, row in enumerate(rows9):
         for c_i, val in enumerate(row):
             cell = tbl9.cell(r_i, c_i)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             cell.fill.solid()
-            cell.fill.fore_color.rgb = AU_DARK if r_i == 0 else (WHITE if r_i % 2 == 1 else LAVENDER_SOFT)
+            cell.fill.fore_color.rgb = NAVY if r_i == 0 else (WHITE if r_i % 2 == 1 else ICE_BLUE)
             p = cell.text_frame.paragraphs[0]
+            p.alignment = PP_ALIGN.LEFT
             p.text = val
             p.font.size = Pt(11.8)
             p.font.bold = r_i == 0 or c_i == 0
@@ -432,11 +453,11 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
 
     # Slide 10: Team & Finale Close
     s10 = prs.slides.add_slide(blank)
-    _set_bg(s10, AU_DARK)
+    _set_bg(s10, NAVY)
     _add_header(s10, "9. Team & Finale Readiness", "Built by Two Final-Year Engineers — Ready for Live Demo", dark=True)
 
     _add_card(
-        s10, 0.65, 1.45, 5.85, 3.85,
+        s10, 0.65, 1.50, 5.85, 3.65,
         "Yuvraj Singh  •  Team Leader",
         [
             "B.Tech CSE (AI & ML), Maharana Institute of Professional Studies, Kanpur (CGPA 8/10).",
@@ -444,10 +465,10 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "Built Krishi Mitra (MERN, multi-tenant auth) & AI-Based Trip Planner (Flask, Scikit-learn); 350+ problems solved.",
             "Owned: Sitemap delta engine, hybrid search, slab calculators, claim verifier, AWS SAM stack & 200-case benchmark.",
         ],
-        accent=AU_ORANGE, dark=True,
+        accent=COBALT, dark=True,
     )
     _add_card(
-        s10, 6.83, 1.45, 5.85, 3.85,
+        s10, 6.83, 1.50, 5.85, 3.65,
         "Divya Patel  •  Team Member",
         [
             "B.Tech CSE (Data Science), Maharana Pratap Engineering College, Kanpur (CGPA 8.0/10).",
@@ -455,22 +476,22 @@ def build_presentation(out_path: Path, charts_dir: Path) -> None:
             "Built DhanVapsi AI for Razorpay AI Buildathon 2026 (Hinglish chat, compliance guardrails, audit trail) & SkinTone AI.",
             "Owned: 3-in-1 Shadow-DOM widget, PII/injection guardrails, Content-Gap Radar, Hindi/Hinglish test set & QA.",
         ],
-        accent=GREEN, dark=True,
+        accent=EMERALD, dark=True,
     )
     _add_card(
-        s10, 0.65, 5.52, 12.03, 1.22,
+        s10, 0.65, 5.38, 12.03, 1.25,
         "Ready for Stage 1 Microsoft Teams Evaluation & Jaipur Grand Finale (Dec 28–30)",
         [
             "Public Source Code: https://github.com/yuvrajsingh64/au-saarthi   •   Zero external API keys required to verify live.",
         ],
-        accent=AU_ORANGE, dark=True,
+        accent=AMBER, dark=True,
     )
     _add_footer(s10, "Thank You — Yuvraj's Team (AU Saarthi)", 10, total, dark=True)
 
     prs.save(out_path)
-    print(f"Generated executive deck: {out_path} ({out_path.stat().st_size} bytes)")
+    print(f"Generated sleek Midnight Navy deck: {out_path} ({out_path.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
     base = Path(__file__).resolve().parent
-    build_presentation(base / "AU_Saarthi_Phase3_Presentation.pptx", base / "charts")
+    build_presentation(base / "AU_Saarthi_Phase3_Deck.pptx", base / "charts")
